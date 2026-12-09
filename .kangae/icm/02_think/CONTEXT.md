@@ -6,7 +6,7 @@ Develop the next useful mental model, hypothesis, or solution direction.
 
 ## Reads
 
-- `../01_understand/output/problem.md` when available
+- Understand artifact (conversational or authorized `../01_understand/output/problem.md`, if present; never assume the file exists)
 - relevant source code or documentation
 - prior evidence or attempts when revisiting
 - `.kangae/KANGAE.md`
@@ -28,9 +28,9 @@ Do not generate a large option dump when one focused next question would be more
 
 ## Produces
 
-`output/hypotheses.md`
+Conversational hypotheses or candidate approaches by default; write `output/hypotheses.md` only when disk persistence is authorized and permitted by any active read-only restrictions.
 
-This may contain hypotheses, candidate approaches, or both depending on the task.
+This may contain hypotheses, candidate approaches, or both depending on the task. Writing it does not by itself satisfy the checkpoint.
 
 ## Checkpoint
 

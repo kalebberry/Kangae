@@ -41,7 +41,7 @@ Prefer:
 - Still Unclear
 - Next Time
 
-Use `JOURNAL-TEMPLATE.md` when available.
+Use `.kangae/JOURNAL-TEMPLATE.md` when available.
 
 ## Rules
 
