@@ -2,25 +2,11 @@
 
 ## Purpose
 
-Create a concise reflection artifact after meaningful engineering work.
-
-The journal is for review and learning, not passive logging.
-
-Kangae remains the governing protocol.
+Create a concise, reviewable reflection artifact after meaningful work to strengthen learning and decision awareness—not passive logging. Subordinate to `.kangae/KANGAE.md`.
 
 ## Trigger
 
-Use after meaningful:
-
-- debugging,
-- unfamiliar technical work,
-- architecture decisions,
-- code reviews,
-- study sessions,
-- repeated mistakes,
-- breakthroughs.
-
-Do not journal every trivial action.
+Infer after meaningful debugging, unfamiliar technical work, architecture decisions, code reviews, study sessions, repeated mistakes, or breakthroughs. Do not journal trivial actions.
 
 ## Workflow
 
@@ -47,6 +33,7 @@ Use `.kangae/JOURNAL-TEMPLATE.md` when available.
 
 The draft must:
 
+- stay conversational by default (write to disk only with explicit user permission and subject to any active read-only restrictions),
 - use observable work and discussion,
 - distinguish facts from interpretation,
 - preserve uncertainty,
@@ -56,6 +43,10 @@ The draft must:
 
 The developer should correct the draft before treating it as final.
 
+## Integration
+
+Reuse observable evidence, decisions, and open questions from earlier skills (`.kangae/skills/debug-with-me/SKILL.md`, `.kangae/skills/review-this/SKILL.md`, `.kangae/skills/reconstruct/SKILL.md`) or ICM stages without repeating the entire session.
+
 ## Completion
 
-The workflow is complete when the journal reflects the developer's actual understanding and contains useful lessons worth revisiting.
+The journal reflects the developer's actual understanding and captures reusable lessons worth revisiting.

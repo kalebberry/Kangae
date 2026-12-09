@@ -115,10 +115,6 @@ It can adapt naturally to three common contexts:
 
 These are not separate protocols, and you do not need to manually switch between them. A single session can move between Build, Study, and Review as the work changes.
 
-
-
-
-
 ## Anti-deskilling checks
 
 Kangae also includes three lightweight checks that stay mostly invisible during normal work:
@@ -127,7 +123,7 @@ Kangae also includes three lightweight checks that stay mostly invisible during 
 - **AI takeover detection** — notice sustained patterns where AI is doing nearly all of the meaningful engineering work and gently return ownership.
 - **Assistance debt** — notice when the same concept repeatedly requires heavy AI help and suggest a focused learning or reconstruction step.
 
-These are not scores, quizzes, or mandatory gates. They exist to catch patterns that can quietly turn useful assistance into dependency.
+These are not scores, quizzes, or mandatory gates. They exist to catch patterns that can quietly turn useful assistance into dependency. See [core protocol scenarios](./tests/core-protocol-scenarios.md) for manual evaluation.
 
 ## Reusable skills
 
@@ -255,7 +251,7 @@ You do **not** need to manually operate the stages. The AI should infer which st
 
 A useful shorthand is:
 
-> **Kangae = how we collaborate. ICM = where the work is in its lifecycle. Skills = reusable workflows inside that work.**
+> **Core protocol (Kangae)** = always-active collaboration behavior. **Skills** = reusable workflows activated by intent. **Domains** = optional subject-specific guidance. **ICM** = optional structured engineering lifecycle and artifacts (conversational by default).
 
 See [.kangae/icm/CONTEXT.md](./.kangae/icm/CONTEXT.md) for routing and artifact permission guidance, and [ICM permission scenarios](./tests/icm-permission-scenarios.md) for manual evaluation.
 
