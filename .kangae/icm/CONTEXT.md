@@ -16,6 +16,10 @@ ICM must never override Kangae's ownership, adaptive-assistance, productive-stru
 
 The developer should not have to manage this routing manually. The AI should infer useful stages from the task.
 
+## Adaptive focus
+
+Focus is a cross-cutting interaction behavior, not a stage. Within any stage, narrow the next action or offer a timebox when useful. Reuse the active skill's map and checkpoint; do not create duplicate artifacts. General tasks may use Break Down Task without ICM. A focus block ending does not satisfy a stage checkpoint by itself.
+
 ## Stage contract
 
 Each stage defines:
