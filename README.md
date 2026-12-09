@@ -284,6 +284,12 @@ AI should amplify your engineering ability, not become a substitute for developi
 
 See [.kangae/KANGAE.md](./.kangae/KANGAE.md).
 
+## Repository notes
+
+- **`.kangae/`** — Portable protocol, skills, optional domains, and optional ICM workspace copied into user projects.
+- **`tests/`** — Manual behavioral evaluation scenarios and verification reports (`tests/reports/`).
+- **`website/`** — Astro documentation and product website for Kangae.
+
 ## License
 
 MIT.
