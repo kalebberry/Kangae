@@ -6,7 +6,7 @@ Create or capture the next meaningful implementation, change, experiment, or sol
 
 ## Reads
 
-- relevant outputs from Understand, Think, or Test
+- relevant outputs from Understand, Think, or Test (conversational or authorized files, if present; never assume files exist)
 - relevant code and files
 - `.kangae/KANGAE.md`
 - applicable skill instructions
@@ -28,9 +28,9 @@ When delegation is appropriate or explicitly requested, AI may implement while s
 
 ## Produces
 
-`output/attempt.md`
+Conversational attempt summary by default; write `output/attempt.md` only when disk persistence is authorized and permitted by any active read-only restrictions.
 
-For code-changing work, this artifact may summarize the implementation rather than duplicate the entire patch.
+For code-changing work, this artifact may summarize the implementation rather than duplicate the entire patch. Writing it does not by itself satisfy the checkpoint.
 
 ## Checkpoint
 

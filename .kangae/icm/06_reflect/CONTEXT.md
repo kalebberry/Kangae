@@ -6,7 +6,7 @@ Turn meaningful completed work into reusable learning without creating busywork.
 
 ## Reads
 
-- relevant outputs from earlier stages
+- relevant outputs from earlier stages (conversational or authorized files, if present; never assume files exist)
 - `.kangae/JOURNAL-TEMPLATE.md`
 - `.kangae/KANGAE.md`
 - `.kangae/skills/reconstruct/SKILL.md` when transfer should be verified
@@ -34,11 +34,9 @@ Do not reconstruct hidden chain-of-thought or invent motivations.
 
 ## Produces
 
-Usually:
+Usually a conversational reflection or journal draft by default; write `output/journal.md` only when disk persistence is authorized and permitted by any active read-only restrictions.
 
-`output/journal.md`
-
-Reflection may be skipped entirely when the work produced little reusable learning.
+Reflection may be skipped entirely when the work produced little reusable learning. Writing an artifact does not by itself satisfy the checkpoint.
 
 ## Checkpoint
 

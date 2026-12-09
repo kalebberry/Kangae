@@ -6,8 +6,8 @@ Use evidence to validate or falsify a hypothesis, attempt, or assumption.
 
 ## Reads
 
-- relevant hypotheses from `../02_think/output/hypotheses.md`
-- relevant attempt from `../03_attempt/output/attempt.md`
+- relevant hypotheses (conversational or authorized `../02_think/output/hypotheses.md`, if present; never assume the file exists)
+- relevant attempt (conversational or authorized `../03_attempt/output/attempt.md`, if present; never assume the file exists)
 - code, tests, logs, DevTools output, runtime behavior, documentation, or reproductions
 - `.kangae/KANGAE.md`
 
@@ -33,7 +33,9 @@ Do not treat AI speculation as evidence.
 
 ## Produces
 
-`output/evidence.md`
+Conversational evidence summary by default; write `output/evidence.md` only when disk persistence is authorized and permitted by any active read-only restrictions.
+
+Writing it does not by itself satisfy the checkpoint.
 
 ## Checkpoint
 

@@ -2,7 +2,7 @@
 
 Kangae remains the governing behavior layer.
 
-This ICM workspace is the workflow layer: it makes meaningful engineering work visible through small, inspectable stage contracts and artifacts.
+This ICM workspace is the optional workflow layer: use it when meaningful engineering work benefits from structured, inspectable stage contracts and artifacts—not merely because a task has multiple steps. Ordinary multi-step tasks can use skills and lightweight conversational checkpoints without ICM.
 
 ## Relationship to Kangae
 
@@ -20,14 +20,23 @@ The developer should not have to manage this routing manually. The AI should inf
 
 Focus is a cross-cutting interaction behavior, not a stage. Within any stage, narrow the next action or offer a timebox when useful. Reuse the active skill's map and checkpoint; do not create duplicate artifacts. General tasks may use Break Down Task without ICM. A focus block ending does not satisfy a stage checkpoint by itself.
 
+## Artifact storage and permissions
+
+- **Conversational by default:** Present stage artifacts in the conversation unless the user authorizes writing them to disk.
+- **Explicit authorization for writes:** Writing an artifact file (such as `output/problem.md`) requires user permission. Authorization may cover a single artifact or an agreed set of stage artifacts; do not repeatedly ask for permission for writes already covered by that agreement.
+- **Read-only takes precedence:** Existing read-only restrictions (such as a read-only code review or read-only environment) always override artifact file writes.
+- **Flexible downstream inputs:** Downstream stages may consume conversational artifacts from the current session or authorized files on disk.
+- **No assumptions or fabrication:** Never assume an artifact file exists on disk, and never fabricate missing artifacts, file paths, or completed stages. If expected prior context is missing, state what is unavailable and ask or continue from verified context.
+- **Artifacts are not checkpoints:** Producing or writing an artifact does not automatically satisfy a stage checkpoint.
+
 ## Stage contract
 
 Each stage defines:
 
 1. **Purpose** — the single job of the stage.
-2. **Reads** — the context or artifacts it may consume.
+2. **Reads** — the context or artifacts (conversational or authorized files) it may consume.
 3. **Responsibilities** — what belongs in this stage.
-4. **Produces** — the artifact it should create or update.
+4. **Produces** — the artifact it creates or updates (conversational by default, or an authorized file).
 5. **Checkpoint** — what should be true before routing onward.
 6. **Routes to** — likely next stages.
 
@@ -66,13 +75,13 @@ These are examples, not mandatory pipelines.
 
 Stages may be revisited. For example, new test evidence may route back to Think or Understand.
 
-A trivial task may skip ICM entirely.
+A trivial or ordinary multi-step task that does not need structured stage artifacts may skip ICM entirely.
 
 ## Routing rule
 
 Route based on the next useful artifact, not on stage numbers.
 
-Do not advance merely because a file was written.
+Do not advance merely because an artifact was drafted or a file was written.
 
 Advance when the current stage's checkpoint is satisfied and another stage would add value.
 

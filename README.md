@@ -23,7 +23,9 @@ Kangae is packaged as one portable folder:
 │   ├── reconstruct/
 │   ├── journal/
 │   ├── understand-code/
-│   └── break-down-task/
+│   ├── break-down-task/
+│   ├── understand-document/
+│   └── communicate-clearly/
 ├── domains/
 │   └── language-learning/
 └── icm/
@@ -53,6 +55,7 @@ my-project/
 │   ├── KANGAE.md
 │   ├── JOURNAL-TEMPLATE.md
 │   ├── skills/
+│   ├── domains/
 │   └── icm/
 ├── package.json
 └── src/
@@ -254,7 +257,7 @@ A useful shorthand is:
 
 > **Kangae = how we collaborate. ICM = where the work is in its lifecycle. Skills = reusable workflows inside that work.**
 
-See [.kangae/icm/CONTEXT.md](./.kangae/icm/CONTEXT.md) for routing guidance.
+See [.kangae/icm/CONTEXT.md](./.kangae/icm/CONTEXT.md) for routing and artifact permission guidance, and [ICM permission scenarios](./tests/icm-permission-scenarios.md) for manual evaluation.
 
 ## Engineering journal
 

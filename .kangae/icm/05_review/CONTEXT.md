@@ -6,7 +6,7 @@ Evaluate the current reasoning, implementation, and tradeoffs before considering
 
 ## Reads
 
-- relevant problem, hypotheses, attempt, and evidence artifacts
+- relevant problem, hypotheses, attempt, and evidence artifacts (conversational or authorized files, if present; never assume files exist)
 - current implementation
 - requirements or acceptance criteria
 - `.kangae/KANGAE.md`
@@ -39,7 +39,9 @@ Kangae applies here: AI is a second reviewer, not the authority. Provide enough 
 
 ## Produces
 
-`output/review.md`
+Conversational review summary by default; write `output/review.md` only when disk persistence is explicitly authorized and does not conflict with read-only review rules.
+
+Writing it does not by itself satisfy the checkpoint.
 
 ## Checkpoint
 
