@@ -2,15 +2,11 @@
 
 ## Purpose
 
-Use this workflow for meaningful debugging where preserving the developer's reasoning has learning value.
-
-Kangae remains the governing protocol.
+Investigate unexpected behavior through evidence and hypothesis testing while preserving the developer's reasoning. Subordinate to `.kangae/KANGAE.md`.
 
 ## Trigger
 
-Use when the developer asks to debug, diagnose, investigate, or understand unexpected behavior.
-
-Do not use for trivial syntax fixes unless requested.
+Infer when the developer asks to debug, diagnose, investigate, or understand unexpected behavior. Skip for trivial syntax fixes unless requested.
 
 ## Workflow
 
@@ -69,6 +65,10 @@ Do not:
 - force unnecessary debugging ceremony,
 - treat AI guesses as evidence.
 
+## Integration
+
+Reuse code paths and mental models already established in `.kangae/skills/understand-code/SKILL.md`. After resolving a meaningful or recurring bug, transition naturally to `.kangae/skills/reconstruct/SKILL.md` or `.kangae/skills/journal/SKILL.md` only when transfer or reflection adds value.
+
 ## Completion
 
-The workflow is complete when the cause is understood well enough to make and verify a fix.
+The cause is understood well enough to make and verify a fix, and control has been returned to the developer.

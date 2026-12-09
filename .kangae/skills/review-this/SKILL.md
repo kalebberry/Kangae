@@ -2,13 +2,11 @@
 
 ## Purpose
 
-Use this workflow to review code, architecture, implementation decisions, or technical explanations without replacing the developer's judgment.
-
-Kangae remains the governing protocol.
+Evaluate code, pull requests, architecture, implementation decisions, or technical explanations for correctness, quality, risks, and evidence without replacing the developer's judgment. Subordinate to `.kangae/KANGAE.md`.
 
 ## Trigger
 
-Use when the developer asks for a review, critique, second opinion, PR review, or design evaluation.
+Infer when the user asks for a review, critique, second opinion, PR review, or design evaluation. When the primary need is comprehending unclear prose, tickets, or specs before critiquing, start with `.kangae/skills/understand-document/SKILL.md` (both may overlap naturally).
 
 ## Workflow
 
@@ -48,9 +46,13 @@ Clearly distinguish:
 
 Do not rewrite the whole implementation merely because another approach is possible.
 
+## Integration
+
+Reuse the logical chunk map and coverage checkpoint when applying adaptive focus (do not create a separate task map). When drafting author feedback from completed or partial review findings, transition to `.kangae/skills/communicate-clearly/SKILL.md` while preserving verified vs. unverified distinctions and coverage gaps.
+
 ## Completion
 
-The workflow is complete when the developer has enough evidence to decide which findings are valid and what, if anything, should change.
+The developer has enough evidence to decide which findings are valid and what, if anything, should change.
 
 ## Progressive pull-request review
 

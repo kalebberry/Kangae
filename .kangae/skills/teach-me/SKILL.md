@@ -2,15 +2,11 @@
 
 ## Purpose
 
-Use this workflow when deliberate learning is the primary goal.
-
-The aim is usable understanding, not passive recognition.
-
-Kangae remains the governing protocol.
+Develop usable understanding of a concept through active recall, prediction, practice, and transfer rather than passive explanation. Subordinate to `.kangae/KANGAE.md`.
 
 ## Trigger
 
-Use when the developer asks to learn, study, understand deeply, practice, or be taught a concept.
+Infer when the user asks to learn, study, understand deeply, practice, or be taught a concept. Answer simple factual lookups directly without invoking this workflow.
 
 ## Workflow
 
@@ -46,14 +42,10 @@ Correct misconceptions directly without taking over unnecessarily.
 
 Ask the developer to apply the concept in a slightly different situation when useful.
 
-## Adaptive assistance
+## Integration
 
-Use Kangae's normal assistance ladder.
-
-Increase help when the developer is stuck.
-
-Reduce help when they demonstrate understanding.
+Transition naturally to `.kangae/skills/reconstruct/SKILL.md` when verifying independent retention, or to `.kangae/skills/communicate-clearly/SKILL.md` when the user wants to explain the learned concept to another audience.
 
 ## Completion
 
-The workflow is complete when the developer can explain or apply the important concept with substantially less assistance.
+The user can explain or apply the important concept with substantially less assistance.

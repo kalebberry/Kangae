@@ -2,28 +2,11 @@
 
 ## Purpose
 
-Help the developer understand unfamiliar code, a single file, a feature flow, or an entire codebase without replacing the work of reading and reasoning.
-
-The goal is not to produce a giant summary.
-
-The goal is to build a usable mental model.
-
-Kangae remains the governing protocol.
+Build a usable mental model of unfamiliar code, a single file, a feature flow, or a codebase through guided exploration rather than passive summaries. Subordinate to `.kangae/KANGAE.md`.
 
 ## Trigger
 
-Use when the developer asks to:
-
-- understand a codebase,
-- understand a project,
-- understand a file,
-- trace how a feature works,
-- learn how data moves through the system,
-- identify important entry points,
-- understand architecture or module relationships,
-- or get oriented in unfamiliar code.
-
-Natural-language requests are enough. The developer should not need to invoke this skill by name.
+Infer when the developer asks to understand a codebase, project, file, feature flow, data flow, entry points, or module relationships. Natural-language requests are enough; the developer never needs to invoke this skill by name.
 
 ## Workflow
 
@@ -154,6 +137,10 @@ Do:
 - connect local code to the wider system,
 - return control when the developer can continue exploring independently.
 
+## Integration
+
+Carry the established mental model and verified code paths directly into `.kangae/skills/debug-with-me/SKILL.md` (when investigating unexpected behavior), `.kangae/skills/review-this/SKILL.md`, `.kangae/skills/reconstruct/SKILL.md`, or `.kangae/skills/communicate-clearly/SKILL.md` (when writing architecture or reviewer documentation) without restarting exploration.
+
 ## Completion
 
-The workflow is complete when the developer can navigate the relevant area with a useful mental model and identify a reasonable next place to look without needing the AI to narrate every step.
+The developer can navigate the relevant area with a usable mental model and identify a reasonable next place to look independently.
