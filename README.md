@@ -22,7 +22,8 @@ Kangae is packaged as one portable folder:
 │   ├── teach-me/
 │   ├── reconstruct/
 │   ├── journal/
-│   └── understand-code/
+│   ├── understand-code/
+│   └── break-down-task/
 ├── domains/
 │   └── language-learning/
 └── icm/
@@ -141,7 +142,9 @@ Kangae keeps its core behavior always on, while repeatable workflows can live as
 │   └── SKILL.md
 ├── journal/
 │   └── SKILL.md
-└── understand-code/
+├── understand-code/
+│   └── SKILL.md
+└── break-down-task/
     └── SKILL.md
 ```
 
@@ -157,6 +160,14 @@ Lightweight overrides such as `Hint`, `Let me try`, `I'm lost`, `Just show me`, 
 
 If an AI tool supports reusable skills, these files can be adapted to its skill system. If it does not, the Markdown still works as a portable workflow definition.
 
+
+## Adaptive focus and task decomposition
+
+Kangae adapts both technical assistance and the amount of work visible at once. If you understand a task but cannot get started, it can narrow the next action without taking over or teaching concepts you already know.
+
+Try natural requests such as "help me focus on this ticket", "break down this assignment", "make it smaller", or "I'm back after a meeting". No command is required. The [Break Down Task skill](./.kangae/skills/break-down-task/SKILL.md) supports coding and general tasks, optional timeboxes, and conversational checkpoints. Focus works across existing skills and ICM stages rather than replacing them.
+
+Timeboxes are suggestions unless the host supports actual timers. Checkpoints are conversational by default; persistence requires host support and permission. See [manual behavioral scenarios](./tests/adaptive-focus-scenarios.md) for evaluation.
 
 ## Progressive pull-request review
 
