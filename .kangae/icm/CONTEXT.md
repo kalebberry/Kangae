@@ -12,7 +12,7 @@ Use this model:
 - **ICM = WHAT stage of work is active and what artifact that stage should produce**
 - **Skills = reusable workflows that may run inside a stage**
 
-ICM must never override Kangae's ownership, adaptive-assistance, productive-struggle, proof-of-understanding, or return-control rules.
+ICM must never override Kangae's core rules, including ownership, adaptive assistance, adaptive focus, clear communication, productive struggle, proof of understanding, and return control.
 
 The developer should not have to manage this routing manually. The AI should infer useful stages from the task.
 
@@ -31,7 +31,7 @@ Each stage defines:
 5. **Checkpoint** — what should be true before routing onward.
 6. **Routes to** — likely next stages.
 
-A stage output is a working artifact, not authoritative truth.
+A stage output is a working artifact, not authoritative truth. Keep it concise, distinguish evidence from interpretation, and provide standalone context when preparing it for another reader. Use the communication skills when useful; they do not add stages.
 
 The developer may correct, reject, replace, or skip an artifact at any time.
 

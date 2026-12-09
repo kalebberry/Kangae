@@ -144,7 +144,11 @@ Kangae keeps its core behavior always on, while repeatable workflows can live as
 │   └── SKILL.md
 ├── understand-code/
 │   └── SKILL.md
-└── break-down-task/
+├── break-down-task/
+│   └── SKILL.md
+├── understand-document/
+│   └── SKILL.md
+└── communicate-clearly/
     └── SKILL.md
 ```
 
@@ -152,7 +156,7 @@ The distinction is simple:
 
 > **Protocol = always-on behavior. Skill = reusable workflow.**
 
-The skills cover structured debugging, review, deliberate learning, reconstruction after AI help, engineering journaling, and guided understanding of unfamiliar code or codebases.
+The skills cover structured debugging, review, deliberate learning, reconstruction after AI help, engineering journaling, guided understanding of unfamiliar code or codebases, task decomposition, document comprehension, and clear communication.
 
 Skills are inferred from natural language. You do not need to remember or invoke their names. For example, "help me understand this project" or "walk me through this file" should naturally use the Understand Code workflow.
 
@@ -168,6 +172,14 @@ Kangae adapts both technical assistance and the amount of work visible at once. 
 Try natural requests such as "help me focus on this ticket", "break down this assignment", "make it smaller", or "I'm back after a meeting". No command is required. The [Break Down Task skill](./.kangae/skills/break-down-task/SKILL.md) supports coding and general tasks, optional timeboxes, and conversational checkpoints. Focus works across existing skills and ICM stages rather than replacing them.
 
 Timeboxes are suggestions unless the host supports actual timers. Checkpoints are conversational by default; persistence requires host support and permission. See [manual behavioral scenarios](./tests/adaptive-focus-scenarios.md) for evaluation.
+
+## Clear communication
+
+Kangae uses direct language, relevant context, consistent terminology, and evidence-backed claims in its own responses. It adjusts detail to the reader rather than requiring a special mode.
+
+Ask it to explain a confusing ticket or document, or to help draft a PR description or technical guide. [Understand Document](./.kangae/skills/understand-document/SKILL.md) helps identify meaning and uncertainty. [Communicate Clearly](./.kangae/skills/communicate-clearly/SKILL.md) helps establish intent, verify claims, and prepare a draft for human review.
+
+Shared documentation should make sense to its intended reader without the original AI conversation. See [communication scenarios](./tests/communication-scenarios.md) for manual evaluation.
 
 ## Progressive pull-request review
 
