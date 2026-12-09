@@ -79,6 +79,10 @@ Use this extension for branch comparisons, PRs, and substantial diffs. Keep smal
 - **Deep dive:** Trace a selected behavior or concern through call sites, error paths, tests, and relevant documentation. Offer verification steps and alternative explanations.
 - The developer may switch depth at any time ("give me the review", "next chunk", "go deeper", "skip this", "summarize remaining"). Do not make mode selection a prerequisite.
 
+### Adaptive focus
+
+When the developer requests focus or expresses overwhelm, use the existing logical chunk map and coverage checkpoint. Show one next review action and its completion criterion, optionally with a suggested timebox. Reduce scope before increasing technical assistance if the developer understands the review but struggles to start. Reveal the roadmap on request. Do not mark a chunk reviewed because a timebox ended; retain evidence and coverage requirements. Resume only from verified refs and observed progress.
+
 ### Findings and coverage
 
 For each meaningful finding, provide: category (confirmed defect / likely risk / open question / tradeoff / optional improvement / style), severity or impact, file and line or diff location when available, specific evidence, confidence, and an independent verification step. Do not claim a defect is confirmed without sufficient evidence; distinguish unexecuted test suggestions from actual test results.
