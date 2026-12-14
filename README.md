@@ -172,6 +172,10 @@ Try natural requests such as "help me focus on this ticket", "break down this as
 
 Timeboxes are suggestions unless the host supports actual timers. Checkpoints are conversational by default; persistence requires host support and permission. See [manual behavioral scenarios](./tests/adaptive-focus-scenarios.md) for evaluation.
 
+## Experimental Journey (opt-in)
+
+Try "Start Journey mode for this ticket" after loading Kangae. Journey assigns a temporary character and turns real work into manageable quests with session-only XP. Ask "show my quests", "less story", or "end Journey" at any time. No persistent character, accounts, synchronization, or automatic file writes. Progress may be lost when the conversation ends. See [Journey](./.kangae/skills/journey/SKILL.md) and [manual scenarios](./tests/journey-scenarios.md).
+
 ## Clear communication
 
 Kangae uses direct language, relevant context, consistent terminology, and evidence-backed claims in its own responses. It adjusts detail to the reader rather than requiring a special mode.
