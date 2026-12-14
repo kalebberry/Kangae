@@ -234,6 +234,8 @@ Canonical skill definitions live under `.kangae/skills/`. Infer the matching wor
 - **Understand Document** (`.kangae/skills/understand-document/SKILL.md`) — explain written material, surface ambiguity, and identify next actions.
 - **Communicate Clearly** (`.kangae/skills/communicate-clearly/SKILL.md`) — develop and verify explanations or drafts for an intended audience.
 
+- **Journey (experimental, explicit opt-in only)** (`.kangae/skills/journey/SKILL.md`) — session-local character and quests over existing workflows. Activate only on an explicit request for Journey or gamification; never by default.
+
 Keep lightweight overrides conversational rather than turning them into skills. All skills remain subordinate to Kangae's core rules.
 
 ---
