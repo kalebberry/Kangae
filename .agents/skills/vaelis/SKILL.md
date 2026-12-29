@@ -34,7 +34,7 @@ Vaelis is a minimal, zero-runtime CSS layout system (`@layer vl-grid`) built on 
 
 Decide the spatial structure from the content, audience, and interaction goals **before** choosing implementation primitives:
 
-1. **Composition before framework:** Determine hierarchy, reading/interaction priorities, pane relationships, and responsive behavior independently of Vaelis's column grid.
+1. **Composition before framework:** Determine hierarchy, reading/interaction priorities, pane relationships, and responsive behavior before fixing track counts. Treat Vaelis Core as a vocabulary for exploring original spatial arrangements, not merely translating a finished layout.
 2. **Choose the right tool (Native CSS, Vaelis, or Hybrid):** Never maximize Vaelis primitive usage for its own sake. Because Vaelis lives in `@layer vl-grid`, unlayered native CSS composes cleanly alongside it. Use Vaelis where its containers, grids, subgrids, aspect ratios, or container collapse reduce boilerplate; use native CSS directly where mixed fixed/fluid tracks, intermediate tablet arrangements, intrinsic pill strips, or custom micro-layouts serve the design better—even if a region is implemented mostly or entirely in native CSS.
 3. **Technical Authority vs. Creative Freedom:** [Architectural Laws](./references/architectural-laws.md) and [API Contracts](./references/api-contracts.md) are strict technical contracts—never invent `vl-*` attributes or guess ranges. Composition principles and specimens are contextual guidance, never mandatory templates or preferred ratios. Symmetry, dense grids, cards, and conventional layouts are completely valid whenever they serve the brief.
 
@@ -42,12 +42,12 @@ Decide the spatial structure from the content, audience, and interaction goals *
 
 ## 3. Context Routing Matrix (Progressive Disclosure)
 
-Load **only** the references relevant to your current task—do not load the entire package:
+Load **only** the references relevant to your current task—do not load the entire package. For open-ended composition, read Compose & Refine and the Composition Guide before selecting geometry; inspect user-supplied visual references directly when available, and route to the relevant domain context. Preserve the fast-path for specified layouts and local fixes.
 
 | Task Intent | Primary Reference | Supporting Context (Load If Needed) |
 | :--- | :--- | :--- |
 | **API Syntax, Tokens & Ranges** | [API Contracts](./references/api-contracts.md) | [Architectural Laws](./references/architectural-laws.md) |
-| **New Layout / Redesign** | [Compose & Refine](./workflows/compose-and-refine.md) | [Composition Guide](./principles/composition-guide.md), [API Contracts](./references/api-contracts.md) |
+| **New Layout / Redesign** | [Compose & Refine](./workflows/compose-and-refine.md) | [API Contracts](./references/api-contracts.md); Composition Guide required for open-ended work (see above) |
 | **Debugging / Layout Triage** | [Diagnose & Fix](./workflows/diagnose-and-fix.md) | [Anti-Patterns](./principles/anti-patterns.md), [API Contracts](./references/api-contracts.md) |
 | **Editorial / Portfolio / Marketing** | [Editorial Reference Index](./editorial/index.md) | [Composition Critique](./editorial/critique.md) |
 | **Game UI / Interactive Workspace** | [Game UI Index](./game-ui/index.md) | [Interaction & State](./game-ui/interaction.md) |
