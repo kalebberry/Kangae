@@ -75,7 +75,7 @@
 
 .editorial-footer__big {
 	font-weight: 800;
-	font-size: clamp(3.5rem, 12vw, 11rem);
+	font-size: clamp(3.1rem, 12vw, 11rem);
 	line-height: 0.84;
 	letter-spacing: -0.045em;
 	text-transform: uppercase;
@@ -83,7 +83,8 @@
 }
 
 .editorial-footer__jp {
-	font-family: 'WDXL Lubrifont JP N', sans-serif;
+	font-family: var(--font-jp);
+	font-weight: 500;
 	font-size: clamp(1.75rem, 4vw, 3.5rem);
 	line-height: 1;
 	color: var(--accent);

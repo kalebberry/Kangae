@@ -23,18 +23,109 @@ import Layout from '../layouts/Layout.astro';
 						A different way to learn, build and grow with artificial intelligence.
 					</p>
 					<div class="k-hero__actions">
-						<a href="/product/" class="k-btn-solid">Explore Kangae ↗</a>
-						<a href="/docs/" class="k-text-link">Read the documentation</a>
+						<a href="/product/" class="k-btn-solid">
+							<span>Explore Kangae</span>
+							<svg class="k-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path class="k-btn-icon__shaft" pathLength="1" d="M3 12L20.5 12" />
+								<path class="k-btn-icon__head" pathLength="1" d="M20.5 12L13.5 5M20.5 12L13.5 19" />
+							</svg>
+						</a>
+						<a href="/docs/" class="k-text-link">
+							<span>Read the documentation</span>
+							<svg class="link-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path class="link-arrow__shaft" pathLength="1" d="M3 12L20.5 12" />
+								<path class="link-arrow__head" pathLength="1" d="M20.5 12L13.5 5M20.5 12L13.5 19" />
+							</svg>
+						</a>
 					</div>
 				</header>
 
-				<figure class="k-hero__figure">
-					<div class="k-hero__plate" vl-ratio="16/9" aria-hidden="true"></div>
-					<figcaption class="k-caption-bar">
-						<span>Fig. 01 — The Practice of Thinking</span>
-						<span>Kangae / Journal</span>
-					</figcaption>
-				</figure>
+				<div class="vl-composition">
+					<div class="vl-grid k-hero-split" vl-cols="12">
+					<div class="k-hero-split__copy" vl-col-span="5">
+						<span class="k-hero-split__label">How it feels</span>
+						<h2 class="k-hero-split__title">Slow down just enough to understand.</h2>
+						<p class="k-hero-split__body">
+							Kangae works alongside the AI tools you already use. It encourages thoughtful questions, guided exploration, and moments of reflection, keeping you involved in the reasoning without getting in the way of progress.
+						</p>
+						<a href="/docs/first-session/" class="k-text-link">
+							<span>Try your first session</span>
+							<svg class="link-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path class="link-arrow__shaft" pathLength="1" d="M3 12L20.5 12" />
+								<path class="link-arrow__head" pathLength="1" d="M20.5 12L13.5 5M20.5 12L13.5 19" />
+							</svg>
+						</a>
+					</div>
+
+					<figure
+						class="k-hero__figure k-hero-split__media"
+						vl-offset="custom"
+						style="--vl-offset: 6;"
+						vl-col-span="6"
+					>
+						<div class="k-terminal" data-kangae-terminal>
+							<div class="k-terminal__bar">
+								<div class="k-terminal__dots" aria-hidden="true">
+									<span></span>
+									<span></span>
+									<span></span>
+								</div>
+								<span class="k-terminal__title">~/my-project — kangae</span>
+								<button type="button" class="k-terminal__replay" id="k-term-replay" aria-label="Play next terminal scenario">
+									Next <span aria-hidden="true">↻</span>
+								</button>
+							</div>
+
+							<div class="k-terminal__body" aria-live="off">
+								<div class="k-term-line k-term-line--user" data-term-step>
+									<span class="k-term-role">you</span>
+									<p>
+										<span data-term-type="Read .kangae/KANGAE.md and help me debug my login redirect.">Read .kangae/KANGAE.md and help me debug my login redirect.</span>
+									</p>
+								</div>
+
+								<div class="k-term-line k-term-line--ai" data-term-step>
+									<span class="k-term-role">kangae</span>
+									<p>Before we edit anything — what URL do you expect after sign-in, and what actually happens?</p>
+								</div>
+
+								<div class="k-term-line k-term-line--user" data-term-step>
+									<span class="k-term-role">you</span>
+									<p>
+										<span data-term-type="It flashes /dashboard, then bounces back to /login.">It flashes /dashboard, then bounces back to /login.</span>
+									</p>
+								</div>
+
+								<div class="k-term-line k-term-line--ai" data-term-step>
+									<span class="k-term-role">kangae</span>
+									<p>What does your auth hook return on the very first render?</p>
+								</div>
+
+								<div class="k-term-line k-term-line--user" data-term-step>
+									<span class="k-term-role">you</span>
+									<p>
+										<span data-term-type="Oh — user is null while loading is still true.">Oh — user is null while loading is still true.</span>
+									</p>
+								</div>
+
+								<div class="k-term-line k-term-line--ai" data-term-step>
+									<span class="k-term-role">kangae</span>
+									<p>There it is. Wait for loading to finish before redirecting — now you know why.</p>
+								</div>
+
+								<div class="k-term-line k-term-line--cursor" data-term-cursor aria-hidden="true">
+									<span class="k-term-role">&gt;</span>
+									<span class="k-term-caret"></span>
+								</div>
+							</div>
+						</div>
+						<figcaption class="k-caption-bar">
+							<span>Fig. 01 — An illustrative session</span>
+							<span>Kangae / Journal</span>
+						</figcaption>
+					</figure>
+					</div>
+				</div>
 			</div>
 		</section>
 
@@ -78,7 +169,13 @@ grid-template-columns:
 					</div>
 
 					<div class="k-difference__cta">
-						<a href="/product/" class="k-text-link">Explore the interactive comparison ↗</a>
+						<a href="/product/" class="k-text-link">
+							<span>Explore the interactive comparison</span>
+							<svg class="link-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path class="link-arrow__shaft" pathLength="1" d="M3 12L20.5 12" />
+								<path class="link-arrow__head" pathLength="1" d="M20.5 12L13.5 5M20.5 12L13.5 19" />
+							</svg>
+						</a>
 					</div>
 				</div>
 			</div>
@@ -127,7 +224,13 @@ grid-template-columns:
 					Stay curious. Keep thinking.
 				</h2>
 				<div class="k-closing__actions">
-					<a href="/docs/first-session/" class="k-btn-light">Start your first session ↗</a>
+					<a href="/docs/first-session/" class="k-btn-light">
+						<span>Start your first session</span>
+						<svg class="k-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path class="k-btn-icon__shaft" pathLength="1" d="M3 12L20.5 12" />
+							<path class="k-btn-icon__head" pathLength="1" d="M20.5 12L13.5 5M20.5 12L13.5 19" />
+						</svg>
+					</a>
 				</div>
 			</div>
 		</section>

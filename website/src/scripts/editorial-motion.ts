@@ -170,6 +170,138 @@ export function initEditorialMotion(): void {
           },
         );
       }
+
+      // 5. Home Hero terminal cycling through 3 scenarios with clean loop (Fig. 01)
+      const terminal = document.querySelector<HTMLElement>('[data-kangae-terminal]');
+      if (terminal) {
+        const body = terminal.querySelector<HTMLElement>('.k-terminal__body');
+        const titleEl = terminal.querySelector<HTMLElement>('.k-terminal__title');
+        const replay = terminal.querySelector<HTMLButtonElement>('#k-term-replay');
+
+        const scenarios: Array<{ title: string; lines: Array<[role: 'you' | 'kangae', text: string]> }> = [
+          {
+            title: '~/my-project — build · debug',
+            lines: [
+              ['you', 'Read .kangae/KANGAE.md and help me debug my login redirect.'],
+              ['kangae', 'Before we edit anything — what URL do you expect after sign-in, and what actually happens?'],
+              ['you', 'It flashes /dashboard, then bounces back to /login.'],
+              ['kangae', 'What does your auth hook return on the very first render?'],
+              ['you', 'Oh — user is null while loading is still true.'],
+              ['kangae', 'There it is. Wait for loading to finish before redirecting — now you know why.'],
+            ],
+          },
+          {
+            title: '~/my-project — study · closures',
+            lines: [
+              ['you', 'Why does my for-loop with setTimeout log 3, 3, 3?'],
+              ['kangae', 'What kind of variable declared i — function-scoped var or block-scoped let?'],
+              ['you', 'It uses var. So they all share the same i?'],
+              ['kangae', 'Exactly. When the timers run after the loop finishes, what value does i hold?'],
+              ['you', 'It ended at 3 — so switching to let gives each step its own binding.'],
+              ['kangae', 'Spot on. You just built the mental model for closures.'],
+            ],
+          },
+          {
+            title: '~/my-project — review · a11y',
+            lines: [
+              ['you', 'Review this dialog PR for accessibility. Separate bugs from preferences.'],
+              ['kangae', 'Let’s check keyboard behavior first. Can you tell if Escape closes the dialog?'],
+              ['you', 'No keydown listener in the diff.'],
+              ['kangae', 'Good catch. Should focus also return to the trigger button on close?'],
+              ['you', 'Yes — I’ll verify both with Tab and Escape before commenting.'],
+              ['kangae', 'Verified concerns over guesses. That’s a stronger review.'],
+            ],
+          },
+        ];
+
+        const renderScenario = (idx: number) => {
+          if (!body) return { steps: [] as HTMLElement[], cursor: null as HTMLElement | null };
+          const scenario = scenarios[idx % scenarios.length];
+          if (titleEl) titleEl.textContent = scenario.title;
+          body.replaceChildren();
+
+          const steps = scenario.lines.map(([role, text]) => {
+            const row = document.createElement('div');
+            row.className = `k-term-line ${role === 'kangae' ? 'k-term-line--ai' : 'k-term-line--user'}`;
+            const roleSpan = document.createElement('span');
+            roleSpan.className = 'k-term-role';
+            roleSpan.textContent = role;
+            const p = document.createElement('p');
+            if (role === 'you') {
+              const typer = document.createElement('span');
+              typer.dataset.termType = text;
+              typer.textContent = '';
+              p.append(typer);
+            } else {
+              p.textContent = text;
+            }
+            row.append(roleSpan, p);
+            body.append(row);
+            return row;
+          });
+
+          const cursorRow = document.createElement('div');
+          cursorRow.className = 'k-term-line k-term-line--cursor';
+          cursorRow.setAttribute('aria-hidden', 'true');
+          const promptRole = document.createElement('span');
+          promptRole.className = 'k-term-role';
+          promptRole.textContent = '>';
+          const caret = document.createElement('span');
+          caret.className = 'k-term-caret';
+          cursorRow.append(promptRole, caret);
+          body.append(cursorRow);
+
+          return { steps, cursor: cursorRow };
+        };
+
+        let activeIndex = 0;
+        let termTl: gsap.core.Timeline | null = null;
+
+        const playScenario = (idx: number) => {
+          termTl?.kill();
+          activeIndex = idx % scenarios.length;
+          const { steps, cursor } = renderScenario(activeIndex);
+
+          const tl = gsap.timeline({ delay: 0.35 });
+          if (body) gsap.set(body, { autoAlpha: 1 });
+          gsap.set(steps, { autoAlpha: 0, y: 6 });
+          if (cursor) gsap.set(cursor, { autoAlpha: 0 });
+
+          steps.forEach((step, i) => {
+            const typer = step.querySelector<HTMLElement>('[data-term-type]');
+            const fullText = typer?.dataset.termType ?? '';
+
+            if (typer && fullText) {
+              const state = { chars: 0 };
+              tl.to(step, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power2.out' }, i === 0 ? 0.15 : '+=0.65');
+              tl.to(state, {
+                chars: fullText.length,
+                duration: Math.max(1.35, fullText.length * 0.045),
+                ease: 'none',
+                onUpdate: () => {
+                  typer.textContent = fullText.slice(0, Math.round(state.chars));
+                },
+              });
+            } else {
+              tl.to(step, { autoAlpha: 1, y: 0, duration: 0.85, ease: 'power2.out' }, '+=0.85');
+            }
+          });
+
+          if (cursor) {
+            tl.to(cursor, { autoAlpha: 1, duration: 0.45, ease: 'power2.out' }, '+=0.35');
+          }
+
+          if (body) {
+            tl.to(body, { autoAlpha: 0, duration: 1.0, ease: 'power2.inOut' }, '+=4.6');
+          }
+
+          tl.add(() => playScenario(activeIndex + 1));
+          termTl = tl;
+        };
+
+        playScenario(0);
+        replay?.addEventListener('click', () => playScenario(activeIndex + 1));
+      }
     });
 
     return () => context.revert();

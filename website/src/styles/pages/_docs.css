@@ -54,10 +54,11 @@
 }
 
 .kd-meta-bar__jp {
-	font-family: 'WDXL Lubrifont JP N', sans-serif;
-	font-size: 0.9rem;
+	font-family: var(--font-jp);
+	font-weight: 500;
+	font-size: 0.92rem;
 	color: var(--text-primary);
-	letter-spacing: 0.04em;
+	letter-spacing: 0.06em;
 	text-transform: none;
 }
 
@@ -72,7 +73,7 @@
 
 .kd-hero__title {
 	margin: 0 0 clamp(1.75rem, 3.5vw, 2.75rem);
-	font-size: clamp(3rem, 8.2vw, 6.75rem);
+	font-size: clamp(2.45rem, 8.2vw, 6.75rem);
 	font-weight: 800;
 	line-height: 0.95;
 	letter-spacing: -0.045em;
@@ -284,25 +285,31 @@
 }
 
 .kd-text-link {
-	display: inline-block;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
 	margin-top: 0.75rem;
-	font-size: 0.9rem;
+	font-size: 0.84rem;
 	font-weight: 700;
+	letter-spacing: 0.02em;
 	color: var(--text-primary);
 	text-decoration: none;
-	padding-bottom: 0.22em;
-	background-image: linear-gradient(currentColor, currentColor);
+	padding-bottom: 0.24em;
+	border-bottom: 1px solid var(--border-subtle);
+	background-image: linear-gradient(var(--accent-text), var(--accent-text));
 	background-repeat: no-repeat;
 	background-position: 0 100%;
 	background-size: 0% 1px;
 	transition:
 		color var(--duration-hover) var(--ease-editorial),
+		border-color var(--duration-hover) var(--ease-editorial),
 		background-size var(--duration-hover) var(--ease-editorial);
 }
 
 .kd-text-link:hover,
 .kd-text-link:focus-visible {
 	color: var(--accent-text);
+	border-bottom-color: transparent;
 	background-size: 100% 1px;
 }
 
@@ -381,12 +388,23 @@
 		transform var(--duration-hover) var(--ease-editorial);
 }
 
-.kd-link-list a:hover span:last-child,
-.kd-row:hover .kd-row__arrow {
+.kd-link-list a:hover span:last-child {
 	transform: translate(0.15rem, -0.15rem);
 }
 
+.kd-row:hover .kd-row__arrow {
+	transform: translateX(0.2rem);
+}
+
 @media (max-width: 56.25rem) {
+	.kd-hero__meta {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.kd-hero__meta > [vl-col-span] {
+		grid-column: 1 / -1;
+	}
+
 	.kd-hero__aside {
 		text-align: left;
 	}
@@ -418,23 +436,30 @@
 }
 
 .kd-back-link {
-	font-size: 0.84rem;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	font-size: 0.82rem;
 	font-weight: 700;
+	letter-spacing: 0.02em;
 	color: var(--text-primary);
 	text-decoration: none;
-	padding-bottom: 0.2em;
-	background-image: linear-gradient(currentColor, currentColor);
+	padding-bottom: 0.22em;
+	border-bottom: 1px solid var(--border-subtle);
+	background-image: linear-gradient(var(--accent-text), var(--accent-text));
 	background-repeat: no-repeat;
 	background-position: 0 100%;
 	background-size: 0% 1px;
 	transition:
 		color var(--duration-hover) var(--ease-editorial),
+		border-color var(--duration-hover) var(--ease-editorial),
 		background-size var(--duration-hover) var(--ease-editorial);
 }
 
 .kd-back-link:hover,
 .kd-back-link:focus-visible {
 	color: var(--accent-text);
+	border-bottom-color: transparent;
 	background-size: 100% 1px;
 }
 
@@ -463,6 +488,7 @@
 	line-height: 1.65;
 	color: var(--text-inverse);
 	max-inline-size: none;
+	overflow-wrap: anywhere;
 }
 
 .kd-prompt-box code {
@@ -687,5 +713,152 @@
 	.kd-steps-dl > div {
 		grid-template-columns: 1fr;
 		gap: 0.25rem;
+	}
+
+	.kd-diagram__viewport span {
+		left: 0;
+		right: auto;
+	}
+
+	.kd-diagram__track {
+		font-size: 0.72rem;
+	}
+}
+
+/* Starter Prompt Composer (/docs/first-session/) */
+.kd-composer {
+	margin: 1.75rem 0;
+	display: flex;
+	flex-direction: column;
+	gap: 1.15rem;
+}
+
+.kd-composer__controls {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.25rem 1.5rem;
+	padding: clamp(1.25rem, 2.5vw, 1.75rem);
+	background: var(--surface-secondary);
+	border-radius: var(--radius-md);
+}
+
+.kd-composer__field {
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+}
+
+.kd-composer__field--wide {
+	grid-column: 1 / -1;
+}
+
+.kd-composer__label {
+	font-size: 0.68rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+
+.kd-composer__group {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+}
+
+.kd-composer__group button {
+	appearance: none;
+	min-height: 2.5rem;
+	padding: 0.45rem 0.85rem;
+	background: transparent;
+	color: var(--text-primary);
+	border: 1px solid var(--border-strong);
+	border-radius: var(--radius-sm);
+	font-family: inherit;
+	font-size: 0.8rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition:
+		background-color var(--duration-hover) var(--ease-editorial),
+		color var(--duration-hover) var(--ease-editorial),
+		border-color var(--duration-hover) var(--ease-editorial);
+}
+
+.kd-composer__group button:hover {
+	border-color: var(--text-primary);
+}
+
+.kd-composer__group button[aria-pressed='true'] {
+	background: var(--surface-ink);
+	color: var(--text-inverse);
+	border-color: var(--surface-ink);
+}
+
+.kd-composer__input {
+	width: 100%;
+	padding: 0.65rem 0.85rem;
+	background: var(--surface-canvas);
+	color: var(--text-primary);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-sm);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.84rem;
+	transition: border-color var(--duration-hover) var(--ease-editorial);
+}
+
+.kd-composer__input::placeholder {
+	color: var(--text-muted);
+}
+
+.kd-composer__input:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 1px;
+	border-color: var(--accent);
+}
+
+.kd-composer__output {
+	margin: 0;
+}
+
+.kd-composer__output-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	margin-bottom: 0.85rem;
+}
+
+.kd-composer__output-head .kd-prompt-box__label {
+	margin-bottom: 0;
+}
+
+.kd-composer__copy {
+	appearance: none;
+	padding: 0.35rem 0.7rem;
+	background: transparent;
+	color: var(--text-inverse);
+	border: 1px solid var(--border-inverse-strong);
+	border-radius: var(--radius-sm);
+	font-family: inherit;
+	font-size: 0.68rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition:
+		background-color var(--duration-hover) var(--ease-editorial),
+		color var(--duration-hover) var(--ease-editorial),
+		border-color var(--duration-hover) var(--ease-editorial);
+}
+
+.kd-composer__copy:hover {
+	background: var(--surface-canvas);
+	color: var(--text-primary);
+	border-color: var(--surface-canvas);
+}
+
+@media (max-width: 40rem) {
+	.kd-composer__controls {
+		grid-template-columns: 1fr;
 	}
 }

@@ -1,6 +1,7 @@
 /* Kangae design tokens — Yohaku (余白) color, surface, and typography system. */
 :root {
   /* Typography */
+  --font-jp: 'Zen Kaku Gothic New', sans-serif;
   --type-xs: 0.6875rem;
   --type-sm: 0.75rem;
   --type-body-sm: 0.875rem;

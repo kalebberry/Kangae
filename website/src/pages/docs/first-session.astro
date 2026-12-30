@@ -96,11 +96,49 @@ import Layout from '../../layouts/Layout.astro';
 								Open your AI coding assistant with access to your project, and start with a normal request:
 							</p>
 
-							<div class="kd-prompt-box">
-								<span class="kd-prompt-box__label">Your first prompt</span>
-								<p>
-									Read <code>.kangae/KANGAE.md</code> and follow its guidance. Help me understand why this component overflows on a narrow screen. Don't implement a fix yet.
-								</p>
+							<div class="kd-composer" data-prompt-composer>
+								<div class="kd-composer__controls">
+									<div class="kd-composer__field">
+										<span class="kd-composer__label" id="pc-context-label">What are you doing?</span>
+										<div class="kd-composer__group" role="group" aria-labelledby="pc-context-label">
+											<button type="button" data-pc-context="debug" aria-pressed="true">Debug</button>
+											<button type="button" data-pc-context="learn" aria-pressed="false">Learn</button>
+											<button type="button" data-pc-context="review" aria-pressed="false">Review</button>
+										</div>
+									</div>
+
+									<div class="kd-composer__field">
+										<span class="kd-composer__label" id="pc-level-label">How much help?</span>
+										<div class="kd-composer__group" role="group" aria-labelledby="pc-level-label">
+											<button type="button" data-pc-level="hint" aria-pressed="true">Hint first</button>
+											<button type="button" data-pc-level="cothink" aria-pressed="false">Co-think</button>
+											<button type="button" data-pc-level="direct" aria-pressed="false">Direct fix</button>
+										</div>
+									</div>
+
+									<div class="kd-composer__field kd-composer__field--wide">
+										<label class="kd-composer__label" for="pc-topic">File or topic (optional)</label>
+										<input
+											id="pc-topic"
+											class="kd-composer__input"
+											type="text"
+											placeholder="e.g. src/styles/grid.css or reduce()"
+											autocomplete="off"
+										/>
+									</div>
+								</div>
+
+								<div class="kd-prompt-box kd-composer__output">
+									<div class="kd-composer__output-head">
+										<span class="kd-prompt-box__label">Your starter prompt</span>
+										<button type="button" class="kd-composer__copy" id="pc-copy" aria-label="Copy starter prompt">
+											Copy prompt
+										</button>
+									</div>
+									<p id="pc-output" aria-live="polite">
+										Read .kangae/KANGAE.md and follow its guidance. Help me debug why this component overflows on a narrow screen. Start with a hint and let me inspect before showing a fix.
+									</p>
+								</div>
 							</div>
 
 							<p>
@@ -170,10 +208,14 @@ import Layout from '../../layouts/Layout.astro';
 								After testing your change, explain what caused the overflow and why your fix works. Optionally use <a href="https://github.com/kalebberry/Kangae/blob/main/.kangae/JOURNAL-TEMPLATE.md" target="_blank" rel="noopener noreferrer">the journal template</a> to capture the hypothesis, evidence, and lesson.
 							</p>
 							<p class="kd-note">
-								The dialogue above is an illustrative walkthrough, not a guarantee that every assistant will behave identically. You remain responsible for verifying the result.
+								This walkthrough is illustrative, not a guarantee that every assistant will behave identically. You remain responsible for verifying the result.
 							</p>
 							<a class="kd-text-link" href="/docs/workflows/">
-								Explore Build, Study &amp; Review examples →
+								<span>Explore Build, Study &amp; Review examples</span>
+								<svg class="link-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<path class="link-arrow__shaft" pathLength="1" d="M3 12L20.5 12" />
+									<path class="link-arrow__head" pathLength="1" d="M20.5 12L13.5 5M20.5 12L13.5 19" />
+								</svg>
 							</a>
 						</section>
 					</article>
@@ -181,4 +223,96 @@ import Layout from '../../layouts/Layout.astro';
 			</div>
 		</div>
 	</div>
+
+	<script>
+		type Context = 'debug' | 'learn' | 'review';
+		type Level = 'hint' | 'cothink' | 'direct';
+
+		const contextText: Record<Context, { defaultTopic: string; verb: string }> = {
+			debug: {
+				defaultTopic: 'why this component overflows on a narrow screen',
+				verb: 'debug',
+			},
+			learn: {
+				defaultTopic: 'how this concept works',
+				verb: 'learn',
+			},
+			review: {
+				defaultTopic: 'this pull request for correctness and accessibility',
+				verb: 'review',
+			},
+		};
+
+		const levelText: Record<Level, string> = {
+			hint: 'Start with a hint and let me inspect before showing a fix.',
+			cothink: 'Ask me what I expect first, and walk through it with me step by step.',
+			direct: 'Give me a concise explanation and a direct fix I can verify.',
+		};
+
+		const composer = document.querySelector('[data-prompt-composer]');
+		if (composer) {
+			let context: Context = 'debug';
+			let level: Level = 'hint';
+
+			const input = composer.querySelector<HTMLInputElement>('#pc-topic');
+			const output = composer.querySelector<HTMLElement>('#pc-output');
+			const copyBtn = composer.querySelector<HTMLButtonElement>('#pc-copy');
+			const contextBtns = composer.querySelectorAll<HTMLButtonElement>('[data-pc-context]');
+			const levelBtns = composer.querySelectorAll<HTMLButtonElement>('[data-pc-level]');
+
+			const buildPrompt = () => {
+				const raw = input?.value.trim() ?? '';
+				const cfg = contextText[context];
+				const subject = raw ? raw : cfg.defaultTopic;
+				return `Read .kangae/KANGAE.md and follow its guidance. Help me ${cfg.verb} ${subject}. ${levelText[level]}`;
+			};
+
+			const render = () => {
+				contextBtns.forEach((btn) =>
+					btn.setAttribute('aria-pressed', String(btn.dataset.pcContext === context)),
+				);
+				levelBtns.forEach((btn) =>
+					btn.setAttribute('aria-pressed', String(btn.dataset.pcLevel === level)),
+				);
+				if (output) output.textContent = buildPrompt();
+			};
+
+			contextBtns.forEach((btn) => {
+				btn.addEventListener('click', () => {
+					const val = btn.dataset.pcContext;
+					if (val === 'debug' || val === 'learn' || val === 'review') {
+						context = val;
+						render();
+					}
+				});
+			});
+
+			levelBtns.forEach((btn) => {
+				btn.addEventListener('click', () => {
+					const val = btn.dataset.pcLevel;
+					if (val === 'hint' || val === 'cothink' || val === 'direct') {
+						level = val;
+						render();
+					}
+				});
+			});
+
+			input?.addEventListener('input', render);
+
+			let resetTimer: number | undefined;
+			copyBtn?.addEventListener('click', async () => {
+				const text = buildPrompt();
+				try {
+					await navigator.clipboard.writeText(text);
+					copyBtn.textContent = 'Copied';
+				} catch {
+					copyBtn.textContent = 'Select & copy';
+				}
+				window.clearTimeout(resetTimer);
+				resetTimer = window.setTimeout(() => {
+					copyBtn.textContent = 'Copy prompt';
+				}, 1800);
+			});
+		}
+	</script>
 </Layout>

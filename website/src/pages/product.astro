@@ -38,14 +38,6 @@ import Layout from '../layouts/Layout.astro';
 							</nav>
 						</div>
 					</header>
-
-					<figure class="kw-hero__figure">
-						<div class="kw-hero__plate" vl-ratio="16/9" role="img" aria-label="Editorial placeholder image for Kangae working notes"></div>
-						<figcaption class="kw-caption-bar">
-							<span>Fig. 02 — Learning through practice</span>
-							<span>Kangae / Journal</span>
-						</figcaption>
-					</figure>
 				</div>
 			</div>
 		</section>
@@ -192,7 +184,14 @@ import Layout from '../layouts/Layout.astro';
 
 					<div class="vl-grid kw-fits__grid" vl-cols="12">
 						<figure class="kw-fits__figure" vl-col-span="5">
-							<div class="kw-fits__plate" vl-ratio="4/3" role="img" aria-label="Supporting placeholder image for portable practice"></div>
+							<div class="kw-fits__plate" vl-ratio="4/3">
+								<img
+									src="/images/portable-practice.jpg"
+									alt="A quiet sunlit room with a low wooden table, woven floor cushions, a branch vase, and a large round window."
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
 							<figcaption class="kw-caption-bar">
 								<span>Fig. 03 — A practice you carry</span>
 							</figcaption>
@@ -265,13 +264,13 @@ import Layout from '../layouts/Layout.astro';
 						>
 							<article class="kw-inside__item">
 								<span class="kw-inside__label">Skills</span>
-								<h3>Nine reusable workflows</h3>
-								<p>Understand code and documents, debug, review, break down tasks, communicate clearly, teach, reconstruct, and journal.</p>
+								<h3>Ten reusable skills</h3>
+								<p>Understand code and documents, debug, review, break down tasks, communicate clearly, teach, reconstruct, journal, and run an optional Journey quest overlay.</p>
 							</article>
 							<article class="kw-inside__item">
 								<span class="kw-inside__label">Optional</span>
 								<h3>Domains &amp; ICM</h3>
-								<p>Add an optional domain pack or structured ICM engineering artifacts when they add value.</p>
+								<p>Add an optional domain pack or ICM stage contracts — structured workflow stages that produce inspectable artifacts when they add value.</p>
 							</article>
 						</div>
 					</div>
@@ -321,7 +320,11 @@ import Layout from '../layouts/Layout.astro';
 					</div>
 
 					<a class="kw-text-link kw-started__link" href="/docs/first-session/">
-						Read the full setup guide ↗
+						<span>Read the full setup guide</span>
+						<svg class="link-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path class="link-arrow__shaft" pathLength="1" d="M3 12L20.5 12" />
+							<path class="link-arrow__head" pathLength="1" d="M20.5 12L13.5 5M20.5 12L13.5 19" />
+						</svg>
 					</a>
 				</div>
 			</div>
@@ -333,7 +336,13 @@ import Layout from '../layouts/Layout.astro';
 				<span class="kw-closing__label">06 / Begin Your Practice</span>
 				<h2 class="kw-closing__title" id="closing-title">Stay curious. Keep thinking.</h2>
 				<div class="kw-closing__actions">
-					<a class="kw-btn-light" href="/docs/first-session/">Start your first session ↗</a>
+					<a class="kw-btn-light" href="/docs/first-session/">
+						<span>Start your first session</span>
+						<svg class="kw-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path class="kw-btn-icon__shaft" pathLength="1" d="M3 12L20.5 12" />
+							<path class="kw-btn-icon__head" pathLength="1" d="M20.5 12L13.5 5M20.5 12L13.5 19" />
+						</svg>
+					</a>
 				</div>
 			</div>
 		</section>

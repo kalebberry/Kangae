@@ -4,8 +4,10 @@
 }
 
 .site-header {
-  background: var(--surface-canvas);
-  border-bottom: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--palette-vermilion) 4%, color-mix(in srgb, var(--surface-canvas) 88%, transparent));
+  backdrop-filter: blur(12px) saturate(1.1);
+  border-bottom: 1px solid color-mix(in srgb, var(--palette-vermilion) 11%, transparent);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--palette-paper) 50%, transparent);
 }
 
 .site-header__grid {
@@ -74,21 +76,9 @@
 }
 
 .site-header nav a[aria-current="page"] {
-  color: var(--text-primary);
+  color: var(--accent-text);
   font-weight: 700;
   background-size: 0% 0px;
-}
-
-.site-header nav a[aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 0.25rem;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--accent);
-  transform: translateX(-50%);
 }
 
 @media (max-width: 56.25rem) {
@@ -100,6 +90,26 @@
 
   .site-header__edition {
     display: none;
+  }
+}
+
+@media (max-width: 34rem) {
+  .site-header__grid {
+    flex-wrap: wrap;
+    min-height: auto;
+    padding-block: 0.85rem 0.45rem;
+    gap: 0.25rem 1rem;
+  }
+
+  .site-header nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+
+  .back-to-top {
+    right: 1rem;
+    bottom: 1rem;
   }
 }
 
@@ -142,3 +152,52 @@
   color: var(--accent-text);
   border-color: var(--accent);
 }
+
+/* Shared zero-gap self-drawing arrow for internal editorial links */
+.link-arrow {
+  flex-shrink: 0;
+  width: 0;
+  margin-left: -0.3rem;
+  opacity: 0;
+  overflow: visible;
+  transform: translateX(-4px);
+  transition:
+    width var(--duration-hover) var(--ease-editorial),
+    margin-left var(--duration-hover) var(--ease-editorial),
+    opacity var(--duration-hover) var(--ease-editorial),
+    transform var(--duration-hover) var(--ease-editorial);
+}
+
+.link-arrow__shaft,
+.link-arrow__head {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+@keyframes link-arrow-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+a:hover .link-arrow,
+a:focus-visible .link-arrow {
+  width: 14px;
+  margin-left: 0;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+a:hover .link-arrow__shaft,
+a:focus-visible .link-arrow__shaft {
+  animation: link-arrow-draw 0.42s var(--ease-editorial) both;
+}
+
+a:hover .link-arrow__head,
+a:focus-visible .link-arrow__head {
+  animation: link-arrow-draw 0.36s 0.12s var(--ease-editorial) both;
+}
+

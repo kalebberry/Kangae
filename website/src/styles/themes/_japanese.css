@@ -1,7 +1,5 @@
-
-
-/* Studio Eien family: Japanese glyphs use WDXL Lubrifont JP N. */
+/* Japanese glyphs use Shippori Mincho for crisp editorial clarity. */
 :lang(ja), .brand-kanji, .japanese {
-  font-family: 'WDXL Lubrifont JP N', sans-serif;
+  font-family: var(--font-jp);
   font-synthesis: none;
 }
