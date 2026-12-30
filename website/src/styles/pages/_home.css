@@ -1,12 +1,7 @@
 .k-home {
-	--k-bg: #f5f4ef;
-	--k-ink: #1c1c1a;
-	--k-muted: #5c5c56;
-	--k-rule: color-mix(in srgb, var(--k-ink) 16%, transparent);
-	--k-panel: #e7e6e0;
 	--k-space: clamp(4.5rem, 9vw, 8rem);
-	background: var(--k-bg);
-	color: var(--k-ink);
+	background: var(--surface-canvas);
+	color: var(--text-primary);
 }
 
 .k-meta-bar,
@@ -18,7 +13,7 @@
 	font-size: 0.7rem;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
-	color: var(--k-muted);
+	color: var(--text-muted);
 }
 
 .k-meta-bar {
@@ -28,19 +23,36 @@
 .k-meta-bar__jp {
 	font-family: 'WDXL Lubrifont JP N', sans-serif;
 	font-size: 0.9rem;
-	color: var(--k-ink);
+	color: var(--text-primary);
 	letter-spacing: 0.04em;
 	text-transform: none;
 }
 
 .k-section-marker {
+	position: relative;
 	padding-top: 1.25rem;
 	margin-bottom: clamp(2rem, 4vw, 3.25rem);
-	border-top: 1px solid var(--k-rule);
+	border-top: 1px solid var(--border-subtle);
 	font-size: 0.7rem;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
-	color: var(--k-muted);
+	color: var(--text-muted);
+}
+
+html.js-motion .k-section-marker {
+	border-top-color: transparent;
+}
+
+html.js-motion .k-section-marker::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 1px;
+	background: var(--border-subtle);
+	transform-origin: 0 50%;
+	transform: scaleX(var(--rule-scale, 0));
 }
 
 .k-section-title {
@@ -49,14 +61,14 @@
 	font-weight: 800;
 	line-height: 1.04;
 	letter-spacing: -0.035em;
-	color: var(--k-ink);
+	color: var(--text-primary);
 }
 
 .k-side-note {
 	margin: 0;
 	font-size: 0.98rem;
 	line-height: 1.65;
-	color: var(--k-muted);
+	color: var(--text-muted);
 	max-inline-size: 32ch;
 }
 
@@ -64,19 +76,25 @@
 	display: inline-flex;
 	align-items: center;
 	padding: 0.75rem 1.3rem;
-	background: var(--k-ink);
-	color: var(--k-bg);
-	border: 1px solid var(--k-ink);
+	background: var(--accent);
+	color: var(--accent-contrast);
+	border: 1px solid var(--accent);
+	border-radius: var(--radius-sm);
 	font-size: 0.76rem;
 	font-weight: 700;
 	letter-spacing: 0.09em;
 	text-transform: uppercase;
 	text-decoration: none;
-	transition: opacity 0.2s ease;
+	transition:
+		background-color var(--duration-hover) var(--ease-editorial),
+		border-color var(--duration-hover) var(--ease-editorial),
+		transform var(--duration-hover) var(--ease-editorial);
 }
 
 .k-btn-solid:hover {
-	opacity: 0.82;
+	background: var(--accent-hover);
+	border-color: var(--accent-hover);
+	transform: translateY(-1px);
 }
 
 .k-btn-light {
@@ -84,34 +102,46 @@
 	align-items: center;
 	padding: 0.75rem 1.3rem;
 	background: transparent;
-	color: var(--k-bg);
-	border: 1px solid color-mix(in srgb, var(--k-bg) 55%, transparent);
+	color: var(--text-inverse);
+	border: 1px solid var(--border-inverse-strong);
+	border-radius: var(--radius-sm);
 	font-size: 0.76rem;
 	font-weight: 700;
 	letter-spacing: 0.09em;
 	text-transform: uppercase;
 	text-decoration: none;
 	transition:
-		background-color 0.2s ease,
-		color 0.2s ease;
+		background-color var(--duration-hover) var(--ease-editorial),
+		color var(--duration-hover) var(--ease-editorial),
+		border-color var(--duration-hover) var(--ease-editorial),
+		transform var(--duration-hover) var(--ease-editorial);
 }
 
 .k-btn-light:hover {
-	background: var(--k-bg);
-	color: var(--k-ink);
+	background: var(--surface-canvas);
+	color: var(--text-primary);
+	border-color: var(--surface-canvas);
+	transform: translateY(-1px);
 }
 
 .k-text-link {
 	font-size: 0.9rem;
-	color: var(--k-ink);
-	text-decoration: underline;
-	text-underline-offset: 0.28em;
-	text-decoration-thickness: 1px;
-	transition: opacity 0.2s ease;
+	color: var(--text-primary);
+	text-decoration: none;
+	padding-bottom: 0.22em;
+	background-image: linear-gradient(currentColor, currentColor);
+	background-repeat: no-repeat;
+	background-position: 0 100%;
+	background-size: 0% 1px;
+	transition:
+		color var(--duration-hover) var(--ease-editorial),
+		background-size var(--duration-hover) var(--ease-editorial);
 }
 
-.k-text-link:hover {
-	opacity: 0.6;
+.k-text-link:hover,
+.k-text-link:focus-visible {
+	color: var(--accent-text);
+	background-size: 100% 1px;
 }
 
 /* 00. HERO */
@@ -133,7 +163,7 @@
 	font-weight: 800;
 	line-height: 0.94;
 	letter-spacing: -0.045em;
-	color: var(--k-ink);
+	color: var(--text-primary);
 }
 
 .k-hero__subtitle {
@@ -141,7 +171,7 @@
 	max-inline-size: 38ch;
 	font-size: clamp(1.05rem, 1.8vw, 1.35rem);
 	line-height: 1.5;
-	color: var(--k-muted);
+	color: var(--text-muted);
 }
 
 .k-hero__actions {
@@ -161,8 +191,8 @@
 
 .k-hero__plate {
 	width: 100%;
-	border-radius: 0.25rem;
-	background: linear-gradient(145deg, #d1d0c9 0%, #c1c0b8 55%, #b2b1a8 100%);
+	border-radius: var(--radius-md);
+	background: var(--surface-placeholder);
 }
 
 /* 01. THE DIFFERENCE */
@@ -187,27 +217,28 @@
 	flex-direction: column;
 	gap: 1rem;
 	padding: clamp(2rem, 3.5vw, 3rem);
+	border-radius: var(--radius-md);
 }
 
 .k-compare__card--light {
-	background: var(--k-panel);
-	color: var(--k-ink);
+	background: var(--surface-secondary);
+	color: var(--text-primary);
 }
 
 .k-compare__card--dark {
-	background: #232321;
-	color: var(--k-bg);
+	background: var(--surface-ink);
+	color: var(--text-inverse);
 }
 
 .k-compare__label {
 	font-size: 0.68rem;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
-	color: var(--k-muted);
+	color: var(--text-muted);
 }
 
 .k-compare__card--dark .k-compare__label {
-	color: color-mix(in srgb, var(--k-bg) 58%, transparent);
+	color: var(--accent-on-ink);
 }
 
 .k-compare__card h3 {
@@ -221,21 +252,23 @@
 	margin: 0;
 	font-size: 0.96rem;
 	line-height: 1.65;
-	color: var(--k-muted);
+	color: var(--text-muted);
 }
 
 .k-compare__card--dark p {
-	color: color-mix(in srgb, var(--k-bg) 82%, transparent);
+	color: var(--text-inverse-muted);
 }
 
 .k-compare__code {
 	margin: 0.5rem 0 0;
 	padding: 1.25rem 1.5rem;
-	background: color-mix(in srgb, var(--k-ink) 7%, transparent);
+	background: var(--surface-canvas);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-sm);
 	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	font-size: 0.88rem;
 	line-height: 1.65;
-	color: var(--k-ink);
+	color: var(--text-primary);
 	overflow-x: auto;
 }
 
@@ -265,14 +298,15 @@
 	flex-direction: column;
 	gap: 0.75rem;
 	padding-top: 1.25rem;
-	border-top: 1px solid var(--k-rule);
+	border-top: 1px solid var(--border-subtle);
 }
 
 .k-pillar__num {
 	font-size: 0.72rem;
+	font-weight: 700;
 	letter-spacing: 0.12em;
 	font-variant-numeric: tabular-nums;
-	color: var(--k-muted);
+	color: var(--accent-text);
 }
 
 .k-pillar h3 {
@@ -286,15 +320,15 @@
 	margin: 0;
 	font-size: 0.96rem;
 	line-height: 1.65;
-	color: var(--k-muted);
+	color: var(--text-muted);
 	max-inline-size: 32ch;
 }
 
 /* 03. BEGIN YOUR PRACTICE */
 .k-closing {
 	padding-block: clamp(4rem, 8vw, 6.5rem);
-	background: #232321;
-	color: var(--k-bg);
+	background: var(--surface-ink);
+	color: var(--text-inverse);
 }
 
 .k-closing__label {
@@ -303,7 +337,7 @@
 	font-size: 0.7rem;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
-	color: color-mix(in srgb, var(--k-bg) 58%, transparent);
+	color: var(--text-inverse-muted);
 }
 
 .k-closing__title {
@@ -312,7 +346,7 @@
 	font-weight: 800;
 	line-height: 1.02;
 	letter-spacing: -0.035em;
-	color: var(--k-bg);
+	color: var(--text-inverse);
 }
 
 .k-closing__actions {
@@ -320,3 +354,4 @@
 	flex-wrap: wrap;
 	gap: 1rem;
 }
+

@@ -408,6 +408,13 @@ import Layout from '../layouts/Layout.astro';
 			const guidedTakeaway = root.querySelector('#wf-guided-takeaway');
 			const buttons = root.querySelectorAll<HTMLButtonElement>('[data-scenario]');
 
+			const swap = (el: Element | null) => {
+				if (!el) return;
+				el.classList.remove('is-swapping');
+				void (el as HTMLElement).offsetWidth;
+				el.classList.add('is-swapping');
+			};
+
 			buttons.forEach((button) => {
 				button.addEventListener('click', () => {
 					const key = button.dataset.scenario;
@@ -418,6 +425,10 @@ import Layout from '../layouts/Layout.astro';
 					if (directTakeaway) directTakeaway.textContent = data.direct.takeaway;
 					renderMessages(guidedMessages, data.guided.messages);
 					if (guidedTakeaway) guidedTakeaway.textContent = data.guided.takeaway;
+					swap(directMessages);
+					swap(directTakeaway);
+					swap(guidedMessages);
+					swap(guidedTakeaway);
 				});
 			});
 		}

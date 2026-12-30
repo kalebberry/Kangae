@@ -1,5 +1,6 @@
-/* Kangae typography: rem-based, fluid, and responsive to browser font settings. */
+/* Kangae design tokens — Yohaku (余白) color, surface, and typography system. */
 :root {
+  /* Typography */
   --type-xs: 0.6875rem;
   --type-sm: 0.75rem;
   --type-body-sm: 0.875rem;
@@ -11,4 +12,58 @@
   --type-heading-xl: clamp(2.375rem, 1.75rem + 3.25vw, 5rem);
   --type-display: clamp(3rem, 2rem + 5vw, 8.25rem);
   --measure-body: 65ch;
+
+  /* Foundational palette — Yohaku (余白) */
+  --palette-paper: #FAF8F2;
+  --palette-stone: #E7E3D9;
+  --palette-stone-deep: #D8D3C7;
+  --palette-stone-track: #C7C2B6;
+  --palette-sumi: #242424;
+  --palette-sumi-elevated: #2E2E2C;
+  --palette-ash: #85857C;
+  --palette-ash-dark: #5E5D55;
+  --palette-ash-light: #C9C5BA;
+  --palette-vermilion: #AD4937;
+  --palette-vermilion-deep: #8E3929;
+  --palette-vermilion-light: #DF826F;
+
+  /* Semantic surfaces */
+  --surface-canvas: var(--palette-paper);
+  --surface-secondary: var(--palette-stone);
+  --surface-placeholder: var(--palette-stone);
+  --surface-diagram-primary: #ACA79A;
+  --surface-diagram-secondary: var(--palette-stone-track);
+  --surface-ink: var(--palette-sumi);
+  --surface-ink-elevated: var(--palette-sumi-elevated);
+
+  /* Semantic text (WCAG AA verified >= 4.5:1) */
+  --text-primary: var(--palette-sumi);       /* 14.62:1 on Paper, 12.11:1 on Stone */
+  --text-muted: var(--palette-ash-dark);     /* 6.23:1 on Paper, 5.16:1 on Stone */
+  --text-inverse: var(--palette-paper);      /* 14.62:1 on Sumi, 12.81:1 on Sumi Elevated */
+  --text-inverse-muted: var(--palette-ash-light); /* 9.00:1 on Sumi, 7.89:1 on Sumi Elevated */
+
+  /* Semantic borders & non-text accents (Ash raw is 3.50:1 on Paper — non-text only) */
+  --border-subtle: color-mix(in srgb, var(--palette-ash) 32%, transparent);
+  --border-strong: var(--palette-ash);
+  --border-inverse: color-mix(in srgb, var(--palette-paper) 18%, transparent);
+  --border-inverse-strong: color-mix(in srgb, var(--palette-paper) 45%, transparent);
+
+  /* Restrained brand accent — Vermilion */
+  --accent: var(--palette-vermilion);              /* 5.22:1 on Paper */
+  --accent-hover: var(--palette-vermilion-deep);   /* 7.15:1 on Paper */
+  --accent-text: var(--palette-vermilion);         /* 5.22:1 on Paper (use --accent-text-stone on Stone) */
+  --accent-text-stone: var(--palette-vermilion-deep); /* 5.92:1 on Stone */
+  --accent-on-ink: var(--palette-vermilion-light); /* 5.59:1 on Sumi Ink */
+  --accent-contrast: var(--palette-paper);         /* 5.22:1 on Vermilion */
+
+  /* Interactive focus */
+  --focus-ring: var(--palette-vermilion);
+
+  /* Border radius — subtle editorial softening */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+
+  /* Editorial motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-hover: 0.36s;
 }
