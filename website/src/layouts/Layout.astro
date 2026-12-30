@@ -17,12 +17,12 @@ const sectionLabel = current.startsWith('/docs/first-session')
 				: 'The Learning Journal';
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<meta name="description" content={description} />
-	<meta name="theme-color" content="#FAF8F2" />
+	<meta name="theme-color" content="#181816" />
 	<title>{title}</title>
 </head>
 <body>
@@ -38,9 +38,16 @@ const sectionLabel = current.startsWith('/docs/first-session')
 				<nav aria-label="Main navigation" vl-col-span="4">
 					<a aria-current={current.startsWith('/product') ? 'page' : undefined} href="/product/">Workflow</a>
 					<a aria-current={current.startsWith('/docs') ? 'page' : undefined} href="/docs/">Documentation</a>
-					<a href="https://github.com/kalebberry/Kangae" target="_blank" rel="noopener noreferrer">
-						GitHub <span aria-hidden="true">↗</span>
+					<a class="nav-external" href="https://github.com/kalebberry/Kangae" target="_blank" rel="noopener noreferrer">
+						<svg class="nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M16 22.0268V19.1568C16.0375 18.68 15.9731 18.2006 15.811 17.7506C15.6489 17.3006 15.3929 16.8902 15.06 16.5468C18.2 16.1968 21.5 15.0068 21.5 9.54679C21.4997 8.15062 20.9627 6.80799 20 5.79679C20.4558 4.5753 20.4236 3.22514 19.91 2.02679C19.91 2.02679 18.73 1.67679 16 3.50679C13.708 2.88561 11.292 2.88561 9 3.50679C6.27 1.67679 5.09 2.02679 5.09 2.02679C4.57638 3.22514 4.54414 4.5753 5 5.79679C4.03013 6.81549 3.49252 8.17026 3.5 9.57679C3.5 14.9968 6.8 16.1868 9.94 16.5768C9.611 16.9168 9.35726 17.3222 9.19531 17.7667C9.03335 18.2112 8.96681 18.6849 9 19.1568V22.0268" />
+							<path d="M9 20.0267C6 20.9999 3.5 20.0267 2 17.0267" />
+						</svg>
+						<span>GitHub</span>
 					</a>
+					<button type="button" class="theme-toggle" id="k-theme-toggle" aria-label="Switch color theme">
+						Light
+					</button>
 				</nav>
 			</div>
 		</div>
@@ -75,17 +82,36 @@ const sectionLabel = current.startsWith('/docs/first-session')
 						<ul>
 							<li>
 								<a href="https://github.com/kalebberry/Kangae" target="_blank" rel="noopener noreferrer">
-									GitHub ↗
+									<svg class="footer-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+										<path d="M16 22.0268V19.1568C16.0375 18.68 15.9731 18.2006 15.811 17.7506C15.6489 17.3006 15.3929 16.8902 15.06 16.5468C18.2 16.1968 21.5 15.0068 21.5 9.54679C21.4997 8.15062 20.9627 6.80799 20 5.79679C20.4558 4.5753 20.4236 3.22514 19.91 2.02679C19.91 2.02679 18.73 1.67679 16 3.50679C13.708 2.88561 11.292 2.88561 9 3.50679C6.27 1.67679 5.09 2.02679 5.09 2.02679C4.57638 3.22514 4.54414 4.5753 5 5.79679C4.03013 6.81549 3.49252 8.17026 3.5 9.57679C3.5 14.9968 6.8 16.1868 9.94 16.5768C9.611 16.9168 9.35726 17.3222 9.19531 17.7667C9.03335 18.2112 8.96681 18.6849 9 19.1568V22.0268" />
+										<path d="M9 20.0267C6 20.9999 3.5 20.0267 2 17.0267" />
+									</svg>
+									<span>GitHub</span>
 								</a>
 							</li>
 							<li>
 								<a href="https://github.com/kalebberry/Kangae#contributing" target="_blank" rel="noopener noreferrer">
-									Contribute ↗
+									<svg class="footer-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+										<path d="M18 21C19.1046 21 20 20.1046 20 19C20 17.8954 19.1046 17 18 17C16.8954 17 16 17.8954 16 19C16 20.1046 16.8954 21 18 21Z" />
+										<path d="M6 7C7.10457 7 8 6.10457 8 5C8 3.89543 7.10457 3 6 3C4.89543 3 4 3.89543 4 5C4 6.10457 4.89543 7 6 7Z" />
+										<path d="M6 21C7.10457 21 8 20.1046 8 19C8 17.8954 7.10457 17 6 17C4.89543 17 4 17.8954 4 19C4 20.1046 4.89543 21 6 21Z" />
+										<path d="M6 7V17" />
+										<path d="M18 17V7C18 5.89543 17.1046 5 16 5H13" />
+										<path d="M15 2.5L12.5 5L15 7.5" />
+									</svg>
+									<span>Contribute</span>
 								</a>
 							</li>
 							<li>
 								<a href="https://eien.studio" target="_blank" rel="noopener noreferrer">
-									Studio Eien ↗
+									<svg class="footer-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+										<path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" />
+										<path d="M2.5 12.5L8 14.5L7 18L8 21" />
+										<path d="M17 20.5L16.5 18L14 17V13.5L17 12.5L21.5 13" />
+										<path d="M19 5.5L18.5 7L15 7.5V10.5L17.5 9.5H19.5L21.5 10.5" />
+										<path d="M2.5 10.5L5 8.5L7.5 8L9.5 5L8.5 3" />
+									</svg>
+									<span>Studio Eien</span>
 								</a>
 							</li>
 						</ul>
@@ -110,5 +136,67 @@ const sectionLabel = current.startsWith('/docs/first-session')
 	</a>
 
 	<script>import '../scripts/editorial-motion';</script>
+	<script is:inline>
+		(function () {
+			const root = document.documentElement;
+			const btn = document.getElementById('k-theme-toggle');
+			const metaTheme = document.querySelector('meta[name="theme-color"]');
+			const saved = localStorage.getItem('kangae-theme');
+			if (saved === 'light' || saved === 'dark') {
+				root.setAttribute('data-theme', saved);
+			}
+			const sync = () => {
+				const isDark = root.getAttribute('data-theme') === 'dark';
+				if (btn) {
+					btn.textContent = isDark ? 'Light' : 'Dark';
+					btn.setAttribute('aria-pressed', String(isDark));
+				}
+				if (metaTheme) {
+					metaTheme.setAttribute('content', isDark ? '#181816' : '#FAF8F2');
+				}
+			};
+			sync();
+
+			const applyTheme = (next) => {
+				root.setAttribute('data-theme', next);
+				localStorage.setItem('kangae-theme', next);
+				sync();
+			};
+
+			btn?.addEventListener('click', (event) => {
+				const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+				const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				if (!document.startViewTransition || reduced) {
+					applyTheme(next);
+					return;
+				}
+
+				const rect = btn.getBoundingClientRect();
+				const x = event.clientX || rect.left + rect.width / 2;
+				const y = event.clientY || rect.top + rect.height / 2;
+				const endRadius = Math.hypot(
+					Math.max(x, window.innerWidth - x),
+					Math.max(y, window.innerHeight - y),
+				);
+
+				const transition = document.startViewTransition(() => applyTheme(next));
+				transition.ready.then(() => {
+					document.documentElement.animate(
+						{
+							clipPath: [
+								`circle(0px at ${x}px ${y}px)`,
+								`circle(${endRadius}px at ${x}px ${y}px)`,
+							],
+						},
+						{
+							duration: 680,
+							easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+							pseudoElement: '::view-transition-new(root)',
+						},
+					);
+				});
+			});
+		})();
+	</script>
 </body>
 </html>

@@ -68,3 +68,33 @@
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-hover: 0.36s;
 }
+
+/* Yohaku (余白) — Dark Mode (ink-lit reading room) */
+:root[data-theme='dark'] {
+  --surface-canvas: #181816;
+  --surface-secondary: #22221F;
+  --surface-placeholder: #22221F;
+  --surface-diagram-primary: #3A3934;
+  --surface-diagram-secondary: #2B2A26;
+  --surface-ink: #121210;
+  --surface-ink-elevated: #1B1B18;
+
+  --text-primary: #F2EFE6;        /* 15.46:1 on #181816 */
+  --text-muted: #B5B0A4;          /* 8.22:1 on #181816, 7.38:1 on #22221F */
+  --text-inverse: #F2EFE6;        /* 16.31:1 on #121210 */
+  --text-inverse-muted: #B5B0A4;  /* 8.67:1 on #121210 */
+
+  --border-subtle: color-mix(in srgb, #F2EFE6 14%, transparent);
+  --border-strong: color-mix(in srgb, #F2EFE6 32%, transparent);
+  --border-inverse: color-mix(in srgb, #F2EFE6 16%, transparent);
+  --border-inverse-strong: color-mix(in srgb, #F2EFE6 38%, transparent);
+
+  --accent: #DF826F;              /* 6.40:1 on #181816 */
+  --accent-hover: #E99B8A;
+  --accent-text: #DF826F;         /* 6.40:1 on #181816 */
+  --accent-text-stone: #DF826F;   /* 5.74:1 on #22221F */
+  --accent-on-ink: #DF826F;
+  --accent-contrast: #121210;
+
+  --focus-ring: #DF826F;
+}

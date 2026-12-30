@@ -381,14 +381,15 @@
 	color: var(--accent-text);
 }
 
-.kd-link-list a span:last-child,
+.kd-link-list a svg,
 .kd-row__arrow {
+	flex-shrink: 0;
 	transition:
 		color var(--duration-hover) var(--ease-editorial),
 		transform var(--duration-hover) var(--ease-editorial);
 }
 
-.kd-link-list a:hover span:last-child {
+.kd-link-list a:hover svg {
 	transform: translate(0.15rem, -0.15rem);
 }
 
