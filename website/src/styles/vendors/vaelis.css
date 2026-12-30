@@ -1,0 +1,676 @@
+/*!
+ * Vaelis Core v0.3.0 — Portable, dependency-free CSS layout architecture.
+ *
+ * MIT License
+ *
+ * Copyright (c) 2026 Sourumeiji
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ *
+ * 01. TOKENS & RESET
+ * 02. GUTTER & PLACEMENT UTILITIES
+ * 03. CONTAINERS
+ * 04. CORE GRID ENGINE & ARBITRARY TRACKS
+ * 05. COLUMN & ROW SPANS
+ * 06. CSS SUBGRID (TRACK INHERITANCE)
+ * 07. ORDER & OFFSETS
+ * 08. FLEXBOX GRID SYSTEM
+ * 09. SPECIALIZED LAYOUTS (SIDEBAR & MASONRY)
+ * 10. QUERY CONTAINERS & VERTICAL FLOW
+ * 11. ASPECT RATIO FRAMING (ANTI-CLS & SILVER RATIO)
+ * 12. LATTICE VISUALIZER (DEBUG MODE)
+ * 13. RESPONSIVE COMPOSITIONS & TIERED CONTAINER QUERIES
+ * 14. MOBILE FALLBACKS
+ */
+@layer vl-grid {
+
+/* -------------------------------------------------------------------------- */
+/* 01. TOKENS & RESET                                                         */
+/* -------------------------------------------------------------------------- */
+
+:root {
+	--grid-container-offset: clamp(1rem, 3.5vw, 3.5rem);
+	--container-max-width-narrow: var(--vl-sys-size-desktop-sm, 48rem);
+	--container-max-width-default: var(--vl-sys-size-desktop-lg, 75rem);
+	--container-max-width-wide: var(--vl-sys-size-widescreen, 90rem);
+	--vl-gutter: 1.5rem;
+	--vl-grid-min-item-size: 16rem;
+	--vl-debug-color: hsl(354, 70%, 54%);
+	--vl-debug-bg: hsla(354, 70%, 54%, 0.04);
+	--vl-debug-border: hsla(354, 70%, 54%, 0.35);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 02. GUTTER & PLACEMENT UTILITIES                                           */
+/* -------------------------------------------------------------------------- */
+
+.vl-gap-0 {
+	--vl-gutter: 0;
+}
+.vl-gap-2 {
+	--vl-gutter: 0.5rem;
+}
+.vl-gap-4 {
+	--vl-gutter: 1rem;
+}
+.vl-gap-6 {
+	--vl-gutter: 1.5rem;
+}
+.vl-gap-8 {
+	--vl-gutter: 2rem;
+}
+.vl-grid--fill {
+	--vl-grid-placement: auto-fill;
+}
+.vl-grid--fit {
+	--vl-grid-placement: auto-fit;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 03. CONTAINERS                                                             */
+/* -------------------------------------------------------------------------- */
+
+.vl-container {
+	--max-width: var(--container-max-width-default);
+	width: min(var(--max-width), calc(100% - var(--grid-container-offset)));
+	margin-inline: auto;
+	min-width: 0;
+	overflow-wrap: break-word;
+}
+.vl-container[container-type='narrow'] {
+	--max-width: var(--container-max-width-narrow);
+}
+.vl-container[container-type='wide'] {
+	--max-width: var(--container-max-width-wide);
+}
+.vl-container[container-type='full-bleed'] {
+	--max-width: 100%;
+	width: 100%;
+	margin-inline: 0;
+	padding-inline: calc(var(--grid-container-offset) / 2);
+}
+.vl-container[container-type='full-bleed'] .vl-container__inner {
+	max-width: var(--container-max-width-default);
+	margin-inline: auto;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 04. CORE GRID ENGINE & ARBITRARY TRACKS                                    */
+/* -------------------------------------------------------------------------- */
+
+.vl-grid {
+	display: grid;
+	grid-template-columns: repeat(
+		var(--vl-grid-placement, auto-fit),
+		minmax(min(100%, var(--vl-grid-min-item-size)), 1fr)
+	);
+	gap: var(--vl-gutter);
+	min-width: 0;
+	align-items: start;
+}
+/* A direct child span opts an otherwise intrinsic grid into twelve tracks.
+ * Explicit vl-cols always takes precedence. */
+.vl-grid:not([vl-cols]):has(> [vl-col-span]) {
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.vl-grid > * {
+	min-width: 0;
+	--vl-offset: initial;
+}
+.vl-grid[vl-cols='1'] {
+	grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+.vl-grid[vl-cols='2'] {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.vl-grid[vl-cols='3'] {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.vl-grid[vl-cols='4'] {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.vl-grid[vl-cols='5'] {
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.vl-grid[vl-cols='6'] {
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.vl-grid[vl-cols='7'] {
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.vl-grid[vl-cols='8'] {
+	grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.vl-grid[vl-cols='9'] {
+	grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+.vl-grid[vl-cols='10'] {
+	grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+.vl-grid[vl-cols='11'] {
+	grid-template-columns: repeat(11, minmax(0, 1fr));
+}
+.vl-grid[vl-cols='12'] {
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.vl-grid[vl-cols='16'] {
+	grid-template-columns: repeat(16, minmax(0, 1fr));
+}
+
+/* Arbitrary column and span counts via CSS custom properties */
+.vl-grid[style*='--vl-cols'],
+.vl-grid[vl-cols='custom'] {
+	grid-template-columns: repeat(var(--vl-cols, 12), minmax(0, 1fr));
+}
+[style*='--vl-col-span'],
+[vl-col-span='custom'] {
+	grid-column-end: span var(--vl-col-span, 1);
+}
+[style*='--vl-row-span'],
+[vl-row-span='custom'] {
+	grid-row: span var(--vl-row-span, 1);
+}
+
+/* Progressive enhancement: typed attr() for browsers supporting CSS Values & Units 5 (Chrome 133+) */
+@supports (grid-column: span attr(test type(<integer>), 1)) {
+	.vl-grid[vl-cols]:where(:not([vl-cols='custom'])) {
+		grid-template-columns: repeat(attr(vl-cols type(<integer>), 12), minmax(0, 1fr));
+	}
+	.vl-grid > [vl-col-span]:where(:not([vl-col-span='custom'])) {
+		grid-column-end: span attr(vl-col-span type(<integer>), 1);
+	}
+	.vl-grid > [vl-row-span]:where(:not([vl-row-span='custom'])) {
+		grid-row: span attr(vl-row-span type(<integer>), 1);
+	}
+}
+
+/* -------------------------------------------------------------------------- */
+/* 05. COLUMN & ROW SPANS                                                     */
+/* -------------------------------------------------------------------------- */
+
+[vl-col-span='1'] {
+	grid-column-end: span 1;
+}
+[vl-col-span='2'] {
+	grid-column-end: span 2;
+}
+[vl-col-span='3'] {
+	grid-column-end: span 3;
+}
+[vl-col-span='4'] {
+	grid-column-end: span 4;
+}
+[vl-col-span='5'] {
+	grid-column-end: span 5;
+}
+[vl-col-span='6'] {
+	grid-column-end: span 6;
+}
+[vl-col-span='7'] {
+	grid-column-end: span 7;
+}
+[vl-col-span='8'] {
+	grid-column-end: span 8;
+}
+[vl-col-span='9'] {
+	grid-column-end: span 9;
+}
+[vl-col-span='10'] {
+	grid-column-end: span 10;
+}
+[vl-col-span='11'] {
+	grid-column-end: span 11;
+}
+[vl-col-span='12'] {
+	grid-column-end: span 12;
+}
+
+[vl-row-span='1'] {
+	grid-row: span 1;
+}
+[vl-row-span='2'] {
+	grid-row: span 2;
+}
+[vl-row-span='3'] {
+	grid-row: span 3;
+}
+[vl-row-span='4'] {
+	grid-row: span 4;
+}
+[vl-row-span='5'] {
+	grid-row: span 5;
+}
+[vl-row-span='6'] {
+	grid-row: span 6;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 06. CSS SUBGRID (TRACK INHERITANCE)                                        */
+/* -------------------------------------------------------------------------- */
+
+[vl-subgrid],
+[vl-subgrid='rows'] {
+	display: grid;
+	grid-template-rows: subgrid;
+}
+[vl-subgrid='cols'] {
+	display: grid;
+	grid-template-columns: subgrid;
+}
+[vl-subgrid='both'] {
+	display: grid;
+	grid-template-rows: subgrid;
+	grid-template-columns: subgrid;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 07. ORDER & OFFSETS                                                        */
+/* -------------------------------------------------------------------------- */
+
+[vl-order='0'] {
+	order: 0;
+}
+[vl-order='1'] {
+	order: 1;
+}
+[vl-order='2'] {
+	order: 2;
+}
+[vl-order='3'] {
+	order: 3;
+}
+[vl-order='4'] {
+	order: 4;
+}
+[vl-order='-1'] {
+	order: -1;
+}
+[vl-order='-2'] {
+	order: -2;
+}
+[vl-order='-3'] {
+	order: -3;
+}
+[vl-order='-4'] {
+	order: -4;
+}
+[vl-offset='1'] {
+	grid-column-start: 2;
+}
+[vl-offset='2'] {
+	grid-column-start: 3;
+}
+[vl-offset='3'] {
+	grid-column-start: 4;
+}
+[vl-offset='4'] {
+	grid-column-start: 5;
+}
+[vl-offset='5'] {
+	grid-column-start: 6;
+}
+[vl-offset='6'] {
+	grid-column-start: 7;
+}
+[vl-offset='custom'] {
+	grid-column-start: calc(max(0, var(--vl-offset, 0)) + 1);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 08. FLEXBOX GRID SYSTEM                                                    */
+/* -------------------------------------------------------------------------- */
+
+.vl-flex-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--vl-gutter);
+}
+.vl-flex-grid > * {
+	flex: 1 1 var(--vl-grid-min-item-size);
+	min-width: 0;
+}
+/* Supported numeric spans 1-12 default to flex-grow: 0 (proportional geometry & negative space).
+ * Invalid, unsupported, empty, or custom values fall through to flex-grow: 1.
+ * Each span includes its internal gutters. A full 12/12 span is exactly 100%.
+ * Width(s) = (s / 12) * width - ((12 - s) / 12) * gutter.
+ * For spans summing to 12, the total widths plus their outer gaps equal 100%.
+ */
+.vl-flex-grid > [vl-col-span='1'] {
+	flex-basis: calc(100% * 1 / 12 - var(--vl-gutter) * 11 / 12);
+	flex-grow: 0;
+}
+.vl-flex-grid > [vl-col-span='2'] {
+	flex-basis: calc(100% * 2 / 12 - var(--vl-gutter) * 10 / 12);
+	flex-grow: 0;
+}
+.vl-flex-grid > [vl-col-span='3'] {
+	flex-basis: calc(100% * 3 / 12 - var(--vl-gutter) * 9 / 12);
+	flex-grow: 0;
+}
+.vl-flex-grid > [vl-col-span='4'] {
+	flex-basis: calc(100% * 4 / 12 - var(--vl-gutter) * 8 / 12);
+	flex-grow: 0;
+}
+.vl-flex-grid > [vl-col-span='5'] {
+	flex-basis: calc(100% * 5 / 12 - var(--vl-gutter) * 7 / 12);
+	flex-grow: 0;
+}
+.vl-flex-grid > [vl-col-span='6'] {
+	flex-basis: calc(100% * 6 / 12 - var(--vl-gutter) * 6 / 12);
+	flex-grow: 0;
+}
+.vl-flex-grid > [vl-col-span='7'] {
+	flex-basis: calc(100% * 7 / 12 - var(--vl-gutter) * 5 / 12);
+	flex-grow: 0;
+}
+.vl-flex-grid > [vl-col-span='8'] {
+	flex-basis: calc(100% * 8 / 12 - var(--vl-gutter) * 4 / 12);
+	flex-grow: 0;
+}
+.vl-flex-grid > [vl-col-span='9'] {
+	flex-basis: calc(100% * 9 / 12 - var(--vl-gutter) * 3 / 12);
+	flex-grow: 0;
+}
+.vl-flex-grid > [vl-col-span='10'] {
+	flex-basis: calc(100% * 10 / 12 - var(--vl-gutter) * 2 / 12);
+	flex-grow: 0;
+}
+.vl-flex-grid > [vl-col-span='11'] {
+	flex-basis: calc(100% * 11 / 12 - var(--vl-gutter) * 1 / 12);
+	flex-grow: 0;
+}
+.vl-flex-grid > [vl-col-span='12'] {
+	flex-basis: 100%;
+	flex-grow: 0;
+}
+
+/* Explicit growth modifiers: declared after span rules to override flex-grow: 0 at equal specificity (0, 2, 0) */
+.vl-flex-grid > [vl-grow='0'] {
+	flex-grow: 0;
+}
+.vl-flex-grid > [vl-grow='1'] {
+	flex-grow: 1;
+}
+.vl-flex-grid > [vl-grow='2'] {
+	flex-grow: 2;
+}
+.vl-flex-grid > [vl-grow='3'] {
+	flex-grow: 3;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 09. SPECIALIZED LAYOUTS (SIDEBAR & MASONRY)                                */
+/* -------------------------------------------------------------------------- */
+
+.vl-sidebar-grid {
+	display: grid;
+	grid-template-columns: minmax(0, var(--vl-sidebar-width, 16rem)) minmax(0, 1fr);
+	gap: var(--vl-gutter);
+}
+.vl-masonry-grid {
+	columns: var(--vl-masonry-columns, 3);
+	column-gap: var(--vl-gutter);
+}
+.vl-masonry-grid > * {
+	break-inside: avoid;
+	margin-bottom: var(--vl-gutter);
+}
+@supports (grid-template-rows: masonry) {
+	.vl-masonry-grid {
+		display: grid;
+		grid-template-columns: repeat(var(--vl-masonry-columns, 3), minmax(0, 1fr));
+		grid-template-rows: masonry;
+		gap: var(--vl-gutter);
+		columns: auto;
+	}
+	.vl-masonry-grid > * {
+		margin-bottom: 0;
+	}
+}
+
+/* -------------------------------------------------------------------------- */
+/* 10. QUERY CONTAINERS & VERTICAL FLOW                                       */
+/* -------------------------------------------------------------------------- */
+
+.vl-cq {
+	container-type: var(--vl-container-type, inline-size);
+	container-name: var(--vl-container-name, vl-cq);
+}
+.vl-flow > * + * {
+	margin-block-start: var(--vl-flow-space, 1rem);
+}
+.vl-grid :is(img, video),
+.vl-flex-grid :is(img, video) {
+	max-width: 100%;
+	display: block;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 11. ASPECT RATIO FRAMING (ANTI-CLS & SILVER RATIO)                            */
+/* -------------------------------------------------------------------------- */
+
+[vl-ratio='16/9'] {
+	aspect-ratio: 16 / 9;
+}
+[vl-ratio='4/3'] {
+	aspect-ratio: 4 / 3;
+}
+[vl-ratio='1/1'],
+[vl-ratio='square'] {
+	aspect-ratio: 1 / 1;
+}
+[vl-ratio='3/4'] {
+	aspect-ratio: 3 / 4;
+}
+[vl-ratio='golden'] {
+	aspect-ratio: 1.618 / 1;
+}
+[vl-ratio='silver'] {
+	aspect-ratio: 1 / 1.414;
+}
+:is(img, video)[vl-ratio],
+[vl-ratio] > :is(img, video, iframe, picture) {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 12. LATTICE VISUALIZER (DEBUG MODE)                                        */
+/* -------------------------------------------------------------------------- */
+
+[vl-debug].vl-grid,
+[vl-debug] .vl-grid,
+.vl-composition[vl-debug] {
+	outline: 1px dashed var(--vl-debug-color);
+	outline-offset: 2px;
+}
+
+[vl-debug].vl-grid > *,
+[vl-debug] .vl-grid > * {
+	position: relative;
+	outline: 1px solid var(--vl-debug-border);
+	background-color: var(--vl-debug-bg);
+	--vl-dbg-pre: initial;
+	--vl-dbg-suf: initial;
+	--vl-dbg-off: initial;
+}
+
+[vl-debug].vl-grid > [vl-col-span]::after,
+[vl-debug] .vl-grid > [vl-col-span]::after,
+[vl-debug].vl-grid > [vl-subgrid]::after,
+[vl-debug] .vl-grid > [vl-subgrid]::after {
+	content: var(--vl-dbg-pre, 'span ') attr(vl-col-span) var(--vl-dbg-suf, '');
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 0.65rem;
+	font-weight: 600;
+	line-height: 1;
+	padding: 2px 4px;
+	border-radius: 2px;
+	background: var(--vl-debug-color);
+	color: #fff;
+	pointer-events: none;
+	z-index: 10;
+	letter-spacing: 0.02em;
+}
+
+.vl-grid:where([vl-cols='12'], :not([vl-cols])) > [vl-col-span]:where(:not([vl-col-span='custom'])) {
+	--vl-dbg-pre: '';
+	--vl-dbg-suf: ' / 12';
+}
+
+[vl-debug].vl-grid > [vl-subgrid]:where(:not([vl-col-span]))::after,
+[vl-debug] .vl-grid > [vl-subgrid]:where(:not([vl-col-span]))::after {
+	content: 'subgrid';
+}
+
+[vl-debug].vl-grid > [vl-subgrid][vl-col-span]::after,
+[vl-debug] .vl-grid > [vl-subgrid][vl-col-span]::after {
+	content: var(--vl-dbg-pre, 'span ') attr(vl-col-span) var(--vl-dbg-suf, '') ' · subgrid';
+}
+
+[vl-debug].vl-grid > [vl-offset]::before,
+[vl-debug] .vl-grid > [vl-offset]::before {
+	content: 'offset ' attr(vl-offset) var(--vl-dbg-off, '');
+	position: absolute;
+	bottom: 4px;
+	left: 4px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 0.6rem;
+	line-height: 1;
+	padding: 2px 4px;
+	border-radius: 2px;
+	background: hsla(354, 70%, 54%, 0.15);
+	color: var(--vl-debug-color);
+	pointer-events: none;
+	z-index: 10;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 13. RESPONSIVE COMPOSITIONS & TIERED CONTAINER QUERIES                     */
+/* -------------------------------------------------------------------------- */
+
+.vl-composition {
+	container-type: inline-size;
+}
+.vl-composition + .vl-composition {
+	margin-block-start: var(--vl-section-space, clamp(2.5rem, 6vw, 6rem));
+}
+.vl-composition > .vl-grid + .vl-grid {
+	margin-block-start: var(--vl-gutter);
+}
+
+/* sm (32rem) collapse */
+@container (max-width: 32rem) {
+	.vl-composition[vl-collapse='sm'] > .vl-grid:is([vl-cols], :has(> [vl-col-span])) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.vl-composition[vl-collapse='sm'] > .vl-grid > [vl-col-span] {
+		grid-column: 1 / -1;
+		grid-row: auto;
+		--vl-dbg-pre: '1 / 1 (declared ';
+		--vl-dbg-suf: ')';
+	}
+	.vl-composition[vl-collapse='sm'] > .vl-grid > [vl-subgrid] {
+		grid-template-rows: auto;
+		display: flex;
+		flex-direction: column;
+		gap: var(--vl-subgrid-gap, 0.75rem);
+	}
+	.vl-composition[vl-collapse='sm'] > .vl-grid > [vl-offset] {
+		grid-column-start: auto;
+		--vl-dbg-off: ' (collapsed)';
+	}
+}
+
+/* default & md (48rem) collapse */
+@container (max-width: 48rem) {
+	.vl-composition:not([vl-collapse='sm']):not([vl-collapse='lg']):not([vl-collapse='none']) > .vl-grid:is([vl-cols], :has(> [vl-col-span])) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.vl-composition:not([vl-collapse='sm']):not([vl-collapse='lg']):not([vl-collapse='none']) > .vl-grid > [vl-col-span] {
+		grid-column: 1 / -1;
+		grid-row: auto;
+		--vl-dbg-pre: '1 / 1 (declared ';
+		--vl-dbg-suf: ')';
+	}
+	.vl-composition:not([vl-collapse='sm']):not([vl-collapse='lg']):not([vl-collapse='none']) > .vl-grid > [vl-subgrid] {
+		grid-template-rows: auto;
+		display: flex;
+		flex-direction: column;
+		gap: var(--vl-subgrid-gap, 0.75rem);
+	}
+	.vl-composition:not([vl-collapse='sm']):not([vl-collapse='lg']):not([vl-collapse='none']) > .vl-grid > [vl-offset] {
+		grid-column-start: auto;
+		--vl-dbg-off: ' (collapsed)';
+	}
+}
+
+/* lg (64rem) collapse */
+@container (max-width: 64rem) {
+	.vl-composition[vl-collapse='lg'] > .vl-grid:is([vl-cols], :has(> [vl-col-span])) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.vl-composition[vl-collapse='lg'] > .vl-grid > [vl-col-span] {
+		grid-column: 1 / -1;
+		grid-row: auto;
+		--vl-dbg-pre: '1 / 1 (declared ';
+		--vl-dbg-suf: ')';
+	}
+	.vl-composition[vl-collapse='lg'] > .vl-grid > [vl-subgrid] {
+		grid-template-rows: auto;
+		display: flex;
+		flex-direction: column;
+		gap: var(--vl-subgrid-gap, 0.75rem);
+	}
+	.vl-composition[vl-collapse='lg'] > .vl-grid > [vl-offset] {
+		grid-column-start: auto;
+		--vl-dbg-off: ' (collapsed)';
+	}
+}
+
+/* -------------------------------------------------------------------------- */
+/* 14. MOBILE FALLBACKS                                                       */
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 40rem) {
+	.vl-sidebar-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.vl-masonry-grid {
+		columns: 1;
+	}
+	@supports (grid-template-rows: masonry) {
+		.vl-masonry-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+}
+
+} /* end @layer vl-grid */

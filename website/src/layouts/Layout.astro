@@ -1,15 +1,114 @@
 ---
 import '../styles/main.css';
-const { title = 'Kangae — Think with AI, not through AI.', description = 'A portable, thoughtful AI-assisted learning workflow for developers.' } = Astro.props;
+const {
+	title = 'Kangae — Think with AI, not through AI.',
+	description = 'A portable, thoughtful AI-assisted learning workflow for developers.',
+} = Astro.props;
 const current = Astro.url.pathname;
+const currentYear = new Date().getFullYear();
+const sectionLabel = current.startsWith('/docs/first-session')
+	? 'The First Lesson'
+	: current.startsWith('/docs/workflows')
+		? 'The Field Guide'
+		: current.startsWith('/docs')
+			? 'The Learning Handbook'
+			: current.startsWith('/product')
+				? 'The Open Notebook'
+				: 'The Learning Journal';
 ---
 <!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="description" content={description} /><meta name="theme-color" content="#f7f6f2" /><title>{title}</title></head>
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="description" content={description} />
+	<meta name="theme-color" content="#FAF8F2" />
+	<title>{title}</title>
+</head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header class="site-header wrap"><a class="brand" href="/" aria-label="Kangae home"><span class="brand-kanji">考え</span><span>KANGAE</span></a><nav aria-label="Main navigation"><a aria-current={current === '/' ? 'page' : undefined} href="/">Overview</a><a aria-current={current.startsWith('/product') ? 'page' : undefined} href="/product/">The workflow</a><a aria-current={current.startsWith('/docs') ? 'page' : undefined} href="/docs/">Docs</a><a href="https://github.com/kalebberry/Kangae#how-to-use-kangae">Get started <span aria-hidden="true">↗</span></a></nav></header>
-  <main id="main-content" tabindex="-1"><slot /></main>
-  <footer class="site-footer wrap"><div><span class="brand-kanji">考え</span><p>Think with AI, not through AI.</p></div><div class="footer-links"><a href="https://github.com/kalebberry/Kangae">GitHub ↗</a><a href="https://eien.studio">A project by Studio Eien ↗</a></div><small>Made for the thinking that matters.</small></footer>
-<script>import '../scripts/editorial-motion';</script>
-</body></html>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+
+	<header class="site-header" id="top">
+		<div class="vl-container" container-type="wide">
+			<div class="vl-grid site-header__grid" vl-cols="12">
+				<a class="brand" href="/" aria-label="Kangae home" vl-col-span="4">
+					<span>KANGAE<span class="brand-dot" aria-hidden="true">.</span></span>
+				</a>
+				<span class="site-header__edition" vl-col-span="4">{sectionLabel}</span>
+				<nav aria-label="Main navigation" vl-col-span="4">
+					<a aria-current={current.startsWith('/product') ? 'page' : undefined} href="/product/">Workflow</a>
+					<a aria-current={current.startsWith('/docs') ? 'page' : undefined} href="/docs/">Documentation</a>
+					<a href="https://github.com/kalebberry/Kangae" target="_blank" rel="noopener noreferrer">
+						GitHub <span aria-hidden="true">↗</span>
+					</a>
+				</nav>
+			</div>
+		</div>
+	</header>
+
+	<main id="main-content" tabindex="-1"><slot /></main>
+
+	<footer class="editorial-footer">
+		<div class="vl-container" container-type="wide">
+			<div class="vl-composition">
+				<div class="vl-grid editorial-footer__top" vl-cols="12">
+					<div class="editorial-footer__brand" vl-col-span="4">
+						<span class="editorial-footer__title">KANGAE<span class="brand-dot" aria-hidden="true">.</span></span>
+						<p>Think with AI.<br />Not through AI.</p>
+					</div>
+
+					<div
+						class="editorial-footer__col"
+						vl-offset="custom"
+						style="--vl-offset: 6;"
+						vl-col-span="3">
+						<span class="editorial-footer__label">Explore</span>
+						<ul>
+							<li><a href="/">Home</a></li>
+							<li><a href="/product/">Workflow</a></li>
+							<li><a href="/docs/">Documentation</a></li>
+						</ul>
+					</div>
+
+					<div class="editorial-footer__col" vl-col-span="3">
+						<span class="editorial-footer__label">Project</span>
+						<ul>
+							<li>
+								<a href="https://github.com/kalebberry/Kangae" target="_blank" rel="noopener noreferrer">
+									GitHub ↗
+								</a>
+							</li>
+							<li>
+								<a href="https://github.com/kalebberry/Kangae#contributing" target="_blank" rel="noopener noreferrer">
+									Contribute ↗
+								</a>
+							</li>
+							<li>
+								<a href="https://eien.studio" target="_blank" rel="noopener noreferrer">
+									Studio Eien ↗
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<div class="editorial-footer__wordmark">
+				<span class="editorial-footer__big">KANGAE</span>
+				<span class="editorial-footer__jp" lang="ja">考え</span>
+			</div>
+
+			<div class="editorial-footer__bottom">
+				<small>© {currentYear} Kangae</small>
+				<small>An Open-Source Project</small>
+			</div>
+		</div>
+	</footer>
+
+	<a class="back-to-top" href="#top" aria-label="Back to top" aria-hidden="true" tabindex="-1">
+		<span aria-hidden="true">↑</span> Top
+	</a>
+
+	<script>import '../scripts/editorial-motion';</script>
+</body>
+</html>

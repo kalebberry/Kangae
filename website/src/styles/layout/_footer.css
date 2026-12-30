@@ -1,1 +1,104 @@
-.site-footer{padding:2.5rem 0 2.1875rem;border-top:1px solid #d4d2c8;display:flex;justify-content:space-between;align-items:end;gap:1.5625rem;flex-wrap:wrap}.site-footer p,.site-footer small{font-size:var(--type-xs);color:#868479}.footer-links{display:flex;gap:1.5625rem}.footer-links a{font-size:var(--type-sm);text-decoration:none}
+.editorial-footer {
+	padding-block: clamp(3.5rem, 7vw, 5.5rem) clamp(1.5rem, 3vw, 2.25rem);
+	background: var(--surface-canvas);
+	color: var(--text-primary);
+	border-top: 1px solid var(--border-subtle);
+}
+
+.editorial-footer__top {
+	row-gap: 2.5rem;
+	margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.editorial-footer__brand {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.editorial-footer__title {
+	font-weight: 800;
+	font-size: 0.95rem;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.editorial-footer__brand p {
+	margin: 0;
+	font-size: 0.92rem;
+	line-height: 1.55;
+	color: var(--text-muted);
+}
+
+.editorial-footer__col {
+	display: flex;
+	flex-direction: column;
+	gap: 0.85rem;
+}
+
+.editorial-footer__label {
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+
+.editorial-footer__col ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.editorial-footer__col a {
+	font-size: 0.92rem;
+	color: var(--text-primary);
+	text-decoration: none;
+	transition: color var(--duration-hover) var(--ease-editorial);
+}
+
+.editorial-footer__col a:hover {
+	color: var(--accent-text);
+}
+
+.editorial-footer__wordmark {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 1rem 2rem;
+	padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.editorial-footer__big {
+	font-weight: 800;
+	font-size: clamp(3.5rem, 12vw, 11rem);
+	line-height: 0.84;
+	letter-spacing: -0.045em;
+	text-transform: uppercase;
+	color: var(--text-primary);
+}
+
+.editorial-footer__jp {
+	font-family: 'WDXL Lubrifont JP N', sans-serif;
+	font-size: clamp(1.75rem, 4vw, 3.5rem);
+	line-height: 1;
+	color: var(--accent);
+}
+
+.editorial-footer__bottom {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--border-subtle);
+	font-size: 0.7rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}

@@ -1,28 +1,85 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 ---
-<Layout title="Documentation — Kangae" description="Install Kangae, work alongside existing team instructions, and explore its portable workflows.">
-  <section class="wrap docs-hero">
-    <span class="section-tag">KANGAE / DOCUMENTATION</span>
-    <h1>Make room<br /><em>for thinking.</em></h1>
-    <p>One portable folder, a few clear practices, and your existing AI assistant. Start small; use only the guidance that helps.</p>
-  </section>
-  <div class="wrap docs-shell">
-    <nav class="docs-nav" aria-label="Documentation sections">
-      <span class="section-tag">ON THIS PAGE</span>
-      <a href="#start">01 / Get started</a>
-      <a href="#team">02 / Work repositories</a>
-      <a href="#workflow">03 / Working with Kangae</a>
-      <a href="#reference">04 / Reference</a>
-      <a href="/docs/first-session/">Your first session ↗</a>
-      <a href="/docs/workflows/">Workflow examples ↗</a>
-    </nav>
-    <article class="docs-content">
-      <section id="start" class="docs-block">
-        <span class="section-tag">01 / GET STARTED</span>
-        <h2>Start with one folder.</h2>
-        <p>Copy the complete <code>.kangae/</code> folder from the <a href="https://github.com/kalebberry/Kangae">Kangae repository</a> into the root of the project where you want to use it. No service, account, or dedicated AI model is required.</p>
-        <pre><code>my-project/
+<Layout
+	title="Documentation — Kangae"
+	description="Install Kangae, work alongside existing team instructions, and explore its portable workflows."
+>
+	<div class="k-docs">
+		<!-- HERO -->
+		<section class="kd-hero">
+			<div class="vl-container" container-type="wide">
+				<div class="kd-meta-bar">
+					<span>KANGAE / DOCUMENTATION</span>
+					<span class="kd-meta-bar__jp" lang="ja">てびき</span>
+				</div>
+
+				<div class="vl-composition">
+					<header class="kd-hero__header">
+						<h1 class="kd-hero__title">
+							Make room<br />
+							for thinking.
+						</h1>
+
+						<div class="vl-grid kd-hero__meta" vl-cols="12">
+							<p class="kd-hero__lead" vl-col-span="6">
+								One portable folder, a few clear practices, and your existing AI assistant. Start small; use only the guidance that helps.
+							</p>
+							<p
+								class="kd-hero__aside"
+								vl-offset="custom"
+								style="--vl-offset: 8;"
+								vl-col-span="4"
+							>
+								The learning handbook<br />
+								Start small. Grow naturally.
+							</p>
+						</div>
+					</header>
+				</div>
+			</div>
+		</section>
+
+		<!-- READING SHELL -->
+		<div class="vl-container" container-type="wide">
+			<div class="vl-composition kd-shell-wrap">
+				<div class="vl-grid kd-shell" vl-cols="12">
+					<nav
+						class="kd-nav"
+						aria-label="Documentation sections"
+						vl-col-span="3"
+					>
+						<div class="kd-nav__group">
+							<span class="kd-nav__label">Contents</span>
+							<a href="#start">01 / Get started</a>
+							<a href="#team">02 / Work repositories</a>
+							<a href="#workflow">03 / The practice</a>
+							<a href="#reference">04 / Source reference</a>
+						</div>
+						<div class="kd-nav__group">
+							<span class="kd-nav__label">Continue learning</span>
+							<a href="/docs/first-session/">Your first session ↗</a>
+							<a href="/docs/workflows/">Workflow examples ↗</a>
+						</div>
+					</nav>
+
+					<article
+						class="kd-content"
+						vl-offset="custom"
+						style="--vl-offset: 4;"
+						vl-col-span="8"
+					>
+						<!-- 01 / GET STARTED -->
+						<section id="start" class="kd-block" aria-labelledby="start-title">
+							<span class="kd-block__marker">01 / Get Started</span>
+							<h2 id="start-title">Start with one folder.</h2>
+							<p>
+								Copy the complete <code>.kangae/</code> folder from the <a href="https://github.com/kalebberry/Kangae" target="_blank" rel="noopener noreferrer">Kangae repository</a> into the root of the project where you want to use it. No service, account, or dedicated AI model is required.
+							</p>
+
+							<div class="kd-panel">
+								<span class="kd-panel__label">Project structure</span>
+								<pre><code>my-project/
 ├── .kangae/
 │   ├── KANGAE.md
 │   ├── JOURNAL-TEMPLATE.md
@@ -30,41 +87,118 @@ import Layout from '../../layouts/Layout.astro';
 │   ├── domains/
 │   └── icm/
 └── src/</code></pre>
-        <p>Then tell your existing AI assistant:</p>
-        <blockquote>Read <code>.kangae/KANGAE.md</code> and follow Kangae while we work.</blockquote>
-        <p>Work normally. You can ask for hints, investigate together, or request direct implementation. Kangae is guidance, not an enforcement mechanism; results vary by assistant and context.</p><a class="text-link" href="/docs/first-session/">Follow the first-session walkthrough →</a>
-      </section>
-      <section id="team" class="docs-block">
-        <span class="section-tag">02 / WORK REPOSITORIES</span>
-        <h2>Keep team instructions intact.</h2>
-        <p>Kangae does not require editing a team's <code>CLAUDE.md</code>, <code>AGENTS.md</code>, or other shared instruction files. You can reference its entry point in your conversation instead.</p>
-        <p>To keep your personal <code>.kangae/</code> copy out of commits, add the following entry to your local clone's <code>.git/info/exclude</code> file:</p>
-        <pre><code>.kangae/</code></pre>
-        <p>Check <code>git status</code> before committing. This local exclude rule only applies to untracked files; it does not untrack anything already staged or committed. Follow your workplace's rules for using AI and local project files.</p>
-      </section>
-      <section id="workflow" class="docs-block">
-        <span class="section-tag">03 / THE PRACTICE</span>
-        <h2>Choose how involved you want to be.</h2>
-        <p>Kangae adapts across Build, Study, and Review. These are contexts, not modes you must switch manually. A session can move between them as your goal changes.</p>
-        <div class="docs-cards">
-          <a href="/docs/workflows/#build"><strong>Build</strong><span>Investigate a bug before choosing the fix.</span></a>
-          <a href="/docs/workflows/#study"><strong>Study</strong><span>Practice prediction and recall with support.</span></a>
-          <a href="/docs/workflows/#review"><strong>Review</strong><span>Question changes and verify evidence.</span></a>
-        </div>
-        <p>Simple conversational requests such as <strong>“Hint,” “Let me try,” “I'm lost,” “Just show me,”</strong> and <strong>“Implement it”</strong> help communicate how much assistance you want.</p>
-      </section>
-      <section id="reference" class="docs-block">
-        <span class="section-tag">04 / SOURCE REFERENCE</span>
-        <h2>Read the source of truth.</h2>
-        <p>The website introduces the practice. The Markdown files define the actual workflow and optional extensions.</p>
-        <ul>
-          <li><a href="https://github.com/kalebberry/Kangae/blob/main/.kangae/KANGAE.md">Core protocol — KANGAE.md ↗</a></li>
-          <li><a href="https://github.com/kalebberry/Kangae/tree/main/.kangae/skills">Reusable skills ↗</a></li>
-          <li><a href="https://github.com/kalebberry/Kangae/tree/main/.kangae/icm">Optional ICM stages ↗</a></li>
-          <li><a href="https://github.com/kalebberry/Kangae/tree/main/.kangae/domains/language-learning">Language learning domain ↗</a></li>
-          <li><a href="https://github.com/kalebberry/Kangae/blob/main/README.md">Complete README ↗</a></li>
-        </ul>
-      </section>
-    </article>
-  </div>
+							</div>
+
+							<p class="kd-prompt-lead">Then tell your existing AI assistant:</p>
+							<blockquote class="kd-prompt">
+								Read <code>.kangae/KANGAE.md</code> and follow Kangae while we work.
+							</blockquote>
+
+							<p>
+								Work normally. You can ask for hints, investigate together, or request direct implementation. Kangae is guidance, not an enforcement mechanism; results vary by assistant and context.
+							</p>
+
+							<a class="kd-text-link" href="/docs/first-session/">
+								Follow the first-session walkthrough ↗
+							</a>
+						</section>
+
+						<!-- 02 / WORK REPOSITORIES -->
+						<section id="team" class="kd-block" aria-labelledby="team-title">
+							<span class="kd-block__marker">02 / Work Repositories</span>
+							<h2 id="team-title">Keep team instructions intact.</h2>
+							<p>
+								Kangae does not require editing a team's <code>CLAUDE.md</code>, <code>AGENTS.md</code>, or other shared instruction files. You can reference its entry point in your conversation instead.
+							</p>
+							<p>
+								To keep your personal <code>.kangae/</code> copy out of commits, add the following entry to your local clone's <code>.git/info/exclude</code> file:
+							</p>
+
+							<div class="kd-panel kd-panel--compact">
+								<pre><code>.kangae/</code></pre>
+							</div>
+
+							<h3 class="kd-subheading">Before committing</h3>
+							<p>
+								Check <code>git status</code> before committing. This local exclude rule only applies to untracked files; it does not untrack anything already staged or committed. Follow your workplace's rules for using AI and local project files.
+							</p>
+						</section>
+
+						<!-- 03 / THE PRACTICE -->
+						<section id="workflow" class="kd-block" aria-labelledby="workflow-title">
+							<span class="kd-block__marker">03 / The Practice</span>
+							<h2 id="workflow-title">Choose how involved you want to be.</h2>
+							<p>
+								Kangae adapts across Build, Study, and Review. These are contexts, not modes you must switch manually. A session can move between them as your goal changes.
+							</p>
+
+							<div class="kd-row-list">
+								<a class="kd-row" href="/docs/workflows/#build">
+									<strong>Build</strong>
+									<span>Investigate a bug before choosing the fix.</span>
+									<span class="kd-row__arrow" aria-hidden="true">↗</span>
+								</a>
+								<a class="kd-row" href="/docs/workflows/#study">
+									<strong>Study</strong>
+									<span>Practice prediction and recall with support.</span>
+									<span class="kd-row__arrow" aria-hidden="true">↗</span>
+								</a>
+								<a class="kd-row" href="/docs/workflows/#review">
+									<strong>Review</strong>
+									<span>Question changes and verify evidence.</span>
+									<span class="kd-row__arrow" aria-hidden="true">↗</span>
+								</a>
+							</div>
+
+							<p>
+								Simple conversational requests such as <strong>“Hint,” “Let me try,” “I'm lost,” “Just show me,”</strong> and <strong>“Implement it”</strong> help communicate how much assistance you want.
+							</p>
+						</section>
+
+						<!-- 04 / SOURCE REFERENCE -->
+						<section id="reference" class="kd-block" aria-labelledby="reference-title">
+							<span class="kd-block__marker">04 / Source Reference</span>
+							<h2 id="reference-title">Read the source of truth.</h2>
+							<p>
+								The website introduces the practice. The Markdown files define the actual workflow and optional extensions.
+							</p>
+
+							<ul class="kd-link-list">
+								<li>
+									<a href="https://github.com/kalebberry/Kangae/blob/main/.kangae/KANGAE.md" target="_blank" rel="noopener noreferrer">
+										<span>Core protocol — KANGAE.md</span>
+										<span aria-hidden="true">↗</span>
+									</a>
+								</li>
+								<li>
+									<a href="https://github.com/kalebberry/Kangae/tree/main/.kangae/skills" target="_blank" rel="noopener noreferrer">
+										<span>Reusable skills</span>
+										<span aria-hidden="true">↗</span>
+									</a>
+								</li>
+								<li>
+									<a href="https://github.com/kalebberry/Kangae/tree/main/.kangae/icm" target="_blank" rel="noopener noreferrer">
+										<span>Optional ICM stages</span>
+										<span aria-hidden="true">↗</span>
+									</a>
+								</li>
+								<li>
+									<a href="https://github.com/kalebberry/Kangae/tree/main/.kangae/domains/language-learning" target="_blank" rel="noopener noreferrer">
+										<span>Language learning domain</span>
+										<span aria-hidden="true">↗</span>
+									</a>
+								</li>
+								<li>
+									<a href="https://github.com/kalebberry/Kangae/blob/main/README.md" target="_blank" rel="noopener noreferrer">
+										<span>Complete README</span>
+										<span aria-hidden="true">↗</span>
+									</a>
+								</li>
+							</ul>
+						</section>
+					</article>
+				</div>
+			</div>
+		</div>
+	</div>
 </Layout>

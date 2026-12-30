@@ -1,4 +1,5 @@
 /* Kangae website CSS: 7–1-inspired architecture. Keep import order stable. */
+@import "./vendors/vaelis.css";
 @import "./vendors/_fonts.css";
 @import "./abstracts/_tokens.css";
 @import "./base/_reset.css";

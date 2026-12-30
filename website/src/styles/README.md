@@ -17,6 +17,7 @@ src/styles/
 ├── pages/_docs.css
 ├── themes/_japanese.css
 ├── vendors/_fonts.css
+├── vendors/vaelis.css
 └── main.css
 ```
 
@@ -30,7 +31,7 @@ The website's `Layout.astro` imports only `main.css`. This is the sole entrypoin
 - **layout:** shared navigation and footer
 - **pages:** home, workflow/product, product positioning and documentation
 - **themes:** Studio Eien-family Japanese typography (WDXL Lubrifont JP N)
-- **vendors:** external Google Fonts import
+- **vendors:** external Google Fonts import and Vaelis Core v0.3.0 (`vaelis.css`, scoped inside `@layer vl-grid`, with `vaelis.css.sha256` checksum)
 
 ## Cascade compatibility
 

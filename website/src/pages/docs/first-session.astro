@@ -1,54 +1,184 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 ---
-<Layout title="Your first Kangae session" description="A short, practical walkthrough for using Kangae in an existing project.">
-  <section class="wrap docs-hero">
-    <span class="section-tag">KANGAE / FIRST SESSION</span>
-    <h1>Start with<br /><em>one question.</em></h1>
-    <p>A small, realistic introduction to working with Kangae. No new app, team configuration, or rigid learning mode.</p>
-    <a class="text-link" href="/docs/">← All documentation</a>
-  </section>
-  <div class="wrap docs-shell">
-    <nav class="docs-nav" aria-label="First session sections">
-      <span class="section-tag">FOLLOW ALONG</span>
-      <a href="#prepare">01 / Prepare</a>
-      <a href="#begin">02 / Begin</a>
-      <a href="#investigate">03 / Investigate</a>
-      <a href="#finish">04 / Reflect</a>
-    </nav>
-    <article class="docs-content">
-      <section class="docs-block" id="prepare">
-        <span class="section-tag">01 / PREPARE</span>
-        <h2>Bring Kangae into your project.</h2>
-        <p>Copy the complete <code>.kangae/</code> directory from <a href="https://github.com/kalebberry/Kangae/tree/main/.kangae">the repository</a> to the root of a project you can edit. Preserve its internal structure.</p>
-        <pre><code>my-project/
+<Layout
+	title="Your first Kangae session"
+	description="A short, practical walkthrough for using Kangae in an existing project."
+>
+	<div class="k-docs">
+		<!-- HERO -->
+		<section class="kd-hero">
+			<div class="vl-container" container-type="wide">
+				<div class="kd-meta-bar">
+					<span>KANGAE / FIRST SESSION</span>
+					<span class="kd-meta-bar__jp" lang="ja">さいしょのいっぽ</span>
+				</div>
+
+				<div class="vl-composition">
+					<header class="kd-hero__header">
+						<h1 class="kd-hero__title">
+							Start with<br />
+							one question.
+						</h1>
+
+						<div class="vl-grid kd-hero__meta" vl-cols="12">
+							<div class="kd-hero__lead-wrap" vl-col-span="6">
+								<p class="kd-hero__lead">
+									A small, realistic introduction to working with Kangae. No new app, team configuration, or rigid learning mode.
+								</p>
+								<a class="kd-back-link" href="/docs/">← All documentation</a>
+							</div>
+							<p
+								class="kd-hero__aside"
+								vl-offset="custom"
+								style="--vl-offset: 8;"
+								vl-col-span="4"
+							>
+								The first lesson<br />
+								Learn through practice.
+							</p>
+						</div>
+					</header>
+				</div>
+			</div>
+		</section>
+
+		<!-- READING SHELL -->
+		<div class="vl-container" container-type="wide">
+			<div class="vl-composition kd-shell-wrap">
+				<div class="vl-grid kd-shell" vl-cols="12">
+					<nav
+						class="kd-nav"
+						aria-label="First session sections"
+						vl-col-span="3"
+					>
+						<div class="kd-nav__group">
+							<span class="kd-nav__label">Follow along</span>
+							<a href="#prepare">01 / Prepare</a>
+							<a href="#begin">02 / Begin</a>
+							<a href="#investigate">03 / Investigate</a>
+							<a href="#finish">04 / Reflect</a>
+						</div>
+					</nav>
+
+					<article
+						class="kd-content"
+						vl-offset="custom"
+						style="--vl-offset: 4;"
+						vl-col-span="8"
+					>
+						<!-- 01 / PREPARE -->
+						<section class="kd-block" id="prepare" aria-labelledby="prepare-title">
+							<span class="kd-block__marker">01 / Prepare</span>
+							<h2 id="prepare-title">Bring Kangae into your project.</h2>
+							<p>
+								Copy the complete <code>.kangae/</code> directory from <a href="https://github.com/kalebberry/Kangae/tree/main/.kangae" target="_blank" rel="noopener noreferrer">the repository</a> to the root of a project you can edit. Preserve its internal structure.
+							</p>
+
+							<div class="kd-panel">
+								<span class="kd-panel__label">Project structure</span>
+								<pre><code>my-project/
 ├── .kangae/
 │   └── KANGAE.md
 └── src/</code></pre>
-        <p>This abbreviated tree shows only the entry point; keep the other files too. In a team repository, you can use <code>.git/info/exclude</code> locally to avoid committing your personal copy. You do not need to modify <code>CLAUDE.md</code> or <code>AGENTS.md</code>.</p>
-      </section>
-      <section class="docs-block" id="begin">
-        <span class="section-tag">02 / BEGIN</span>
-        <h2>Give your assistant context.</h2>
-        <p>Open your AI coding assistant with access to your project, and start with a normal request:</p>
-        <blockquote>Read <code>.kangae/KANGAE.md</code> and follow its guidance. Help me understand why this component overflows on a narrow screen. Don't implement a fix yet.</blockquote>
-        <p>If your assistant cannot read local files, provide the protocol content through a supported method instead. Kangae itself does not install an assistant or grant file access.</p>
-      </section>
-      <section class="docs-block" id="investigate">
-        <span class="section-tag">03 / INVESTIGATE</span>
-        <h2>Stay involved in the reasoning.</h2>
-        <p>Suppose a grid spills beyond a 320px viewport. Ask the assistant to help identify what to inspect first: the parent width, track minimums, and content that refuses to shrink.</p>
-        <pre><code>grid-template-columns: repeat(3, minmax(16rem, 1fr));</code></pre>
-        <p>Predict what happens when three minimum tracks cannot fit. Use browser DevTools to confirm the overflow. Only then discuss alternatives, such as responsive column counts or flexible track sizing. The correct fix depends on the layout.</p>
-        <p>Need more help? Say <strong>“Hint”</strong> or <strong>“I'm lost.”</strong> Ready to take over? Say <strong>“Let me try.”</strong> In a hurry? <strong>“Just show me”</strong> is allowed.</p>
-      </section>
-      <section class="docs-block" id="finish">
-        <span class="section-tag">04 / REFLECT</span>
-        <h2>Leave with a reusable insight.</h2>
-        <p>After testing your change, explain what caused the overflow and why your fix works. Optionally use <a href="https://github.com/kalebberry/Kangae/blob/main/.kangae/JOURNAL-TEMPLATE.md">the journal template</a> to capture the hypothesis, evidence, and lesson.</p>
-        <p class="docs-note">The dialogue above is an illustrative walkthrough, not a guarantee that every assistant will behave identically. You remain responsible for verifying the result.</p>
-        <a class="text-link" href="/docs/workflows/">Explore Build, Study &amp; Review examples →</a>
-      </section>
-    </article>
-  </div>
+							</div>
+
+							<p>
+								This abbreviated tree shows only the entry point; keep the other files too. In a team repository, you can use <code>.git/info/exclude</code> locally to avoid committing your personal copy. You do not need to modify <code>CLAUDE.md</code> or <code>AGENTS.md</code>.
+							</p>
+						</section>
+
+						<!-- 02 / BEGIN -->
+						<section class="kd-block" id="begin" aria-labelledby="begin-title">
+							<span class="kd-block__marker">02 / Begin</span>
+							<h2 id="begin-title">Give your assistant context.</h2>
+							<p>
+								Open your AI coding assistant with access to your project, and start with a normal request:
+							</p>
+
+							<div class="kd-prompt-box">
+								<span class="kd-prompt-box__label">Your first prompt</span>
+								<p>
+									Read <code>.kangae/KANGAE.md</code> and follow its guidance. Help me understand why this component overflows on a narrow screen. Don't implement a fix yet.
+								</p>
+							</div>
+
+							<p>
+								If your assistant cannot read local files, provide the protocol content through a supported method instead. Kangae itself does not install an assistant or grant file access.
+							</p>
+						</section>
+
+						<!-- 03 / INVESTIGATE -->
+						<section class="kd-block" id="investigate" aria-labelledby="investigate-title">
+							<span class="kd-block__marker">03 / Investigate</span>
+							<h2 id="investigate-title">Stay involved in the reasoning.</h2>
+							<p>
+								Suppose a grid spills beyond a 320px viewport. Ask the assistant to help identify what to inspect first: the parent width, track minimums, and content that refuses to shrink.
+							</p>
+
+							<div class="kd-panel">
+								<span class="kd-panel__label">CSS / Track sizing</span>
+								<pre><code>grid-template-columns: repeat(3, minmax(16rem, 1fr));</code></pre>
+							</div>
+
+							<figure class="kd-diagram">
+								<div class="kd-diagram__head">
+									<span class="kd-panel__label">Predict before you implement</span>
+									<h3>Why doesn't the grid fit?</h3>
+								</div>
+
+								<div class="kd-diagram__canvas" aria-hidden="true">
+									<div class="kd-diagram__viewport">
+										<span>320px viewport</span>
+									</div>
+									<div class="kd-diagram__tracks">
+										<div class="kd-diagram__track">256px</div>
+										<div class="kd-diagram__track">256px</div>
+										<div class="kd-diagram__track">256px</div>
+									</div>
+									<div class="kd-diagram__overflow">
+										<span>448px overflow</span>
+									</div>
+								</div>
+
+								<figcaption class="kd-diagram__caption">
+									Three tracks require 768px at a 16px root font size, before gutters. The diagram is scaled to fit the page.
+								</figcaption>
+							</figure>
+
+							<p>
+								Predict what happens when three minimum tracks cannot fit. Use browser DevTools to confirm the overflow. Only then discuss alternatives, such as responsive column counts or flexible track sizing. The correct fix depends on the layout.
+							</p>
+
+							<p>
+								Need more help? Say <strong>“Hint”</strong> or <strong>“I'm lost.”</strong> Ready to take over? Say <strong>“Let me try.”</strong> In a hurry? <strong>“Just show me”</strong> is allowed.
+							</p>
+
+							<ul class="kd-chips" aria-label="Example conversational prompts">
+								<li>Hint</li>
+								<li>Let me try</li>
+								<li>I'm lost</li>
+								<li>Just show me</li>
+							</ul>
+						</section>
+
+						<!-- 04 / REFLECT -->
+						<section class="kd-block" id="finish" aria-labelledby="finish-title">
+							<span class="kd-block__marker">04 / Reflect</span>
+							<h2 id="finish-title">Leave with a reusable insight.</h2>
+							<p>
+								After testing your change, explain what caused the overflow and why your fix works. Optionally use <a href="https://github.com/kalebberry/Kangae/blob/main/.kangae/JOURNAL-TEMPLATE.md" target="_blank" rel="noopener noreferrer">the journal template</a> to capture the hypothesis, evidence, and lesson.
+							</p>
+							<p class="kd-note">
+								The dialogue above is an illustrative walkthrough, not a guarantee that every assistant will behave identically. You remain responsible for verifying the result.
+							</p>
+							<a class="kd-text-link" href="/docs/workflows/">
+								Explore Build, Study &amp; Review examples →
+							</a>
+						</section>
+					</article>
+				</div>
+			</div>
+		</div>
+	</div>
 </Layout>
