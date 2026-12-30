@@ -1,122 +1,425 @@
 ---
 import Layout from '../layouts/Layout.astro';
 ---
-<Layout title="The Workflow — Kangae" description="How Kangae helps developers build, study, and review with AI while preserving understanding.">
-<section class="wrap product-hero"><span class="section-tag">KANGAE / THE WORKFLOW</span><div class="product-heading"><h1>Assistance without<br /><em>autopilot.</em></h1><p>Kangae is not another AI model or coding app. It's a portable set of Markdown instructions that changes how you collaborate with the AI tools you already use.</p></div></section>
-<section class="wrap section-pad product-divider"><div class="section-top"><span class="section-tag">01 / HOW IT WORKS</span><span class="tiny">A CONVERSATION, NOT A CHECKLIST</span></div><div class="steps"><article><span class="number">01 / NOTICE</span><h2>Start with what you know.</h2><p>State the problem, make a prediction, or ask a question. Kangae encourages the assistant to build on your reasoning rather than immediately replacing it.</p></article><article><span class="number">02 / EXPLORE</span><h2>Work through the uncertainty.</h2><p>Get hints, examine evidence, debug together, or request direct implementation when that makes sense.</p></article><article><span class="number">03 / OWN</span><h2>Leave with understanding.</h2><p>Verify the result, explain the important decision, and capture a reflection when it's useful. No mandatory quizzes or rigid gates.</p></article></div></section>
-<section class="dark-section"><div class="wrap"><div class="section-top"><span class="section-tag">02 / IN PRACTICE</span><span class="tiny">AN ILLUSTRATIVE EXCHANGE</span></div><div class="example-grid"><div><h2>The answer is not<br />always the lesson.</h2><p>Rather than immediately replacing your work with a finished solution, Kangae can help you inspect the problem first. You can still say “Just show me” when speed matters.</p></div><div class="terminal"><div class="terminal-top">EXAMPLE / DEBUG WITH ME <span>● ● ●</span></div><div class="terminal-line"><b>YOU</b><p>My grid breaks at a narrow width. Fix it?</p></div><div class="terminal-line"><b>ASSISTANT</b><p>First, what do you expect the columns to do when the container shrinks? Let's inspect the minimum track size.</p></div><div class="terminal-line"><b>YOU</b><p>I think the minimum width is preventing them from shrinking.</p></div><div class="terminal-line"><b>ASSISTANT</b><p>Good hypothesis. How could we test it before changing the layout?</p></div></div></div></div></section>
-<section class="wrap section-pad compare-section" aria-labelledby="compare-title">
-  <div class="section-top"><span class="section-tag">03 / TRY THE DIFFERENCE</span><span class="tiny">A GUIDED, STATIC DEMONSTRATION</span></div>
-  <div class="compare-intro"><h2 id="compare-title">Same problem.<br /><em>Different relationship.</em></h2><p>Choose a situation, then switch between a direct-answer response and a Kangae-guided exchange. These are illustrative examples—not a live AI chat. Kangae can still give you the direct answer when you ask.</p></div>
-  <div class="compare-tool" data-comparison>
-    <div class="compare-controls">
-      <div class="compare-field"><span class="compare-label" id="scenario-label">01 / CHOOSE A SCENARIO</span><div class="compare-options" role="group" aria-labelledby="scenario-label"><button type="button" data-scenario="grid" aria-pressed="true">Responsive grid</button><button type="button" data-scenario="bug" aria-pressed="false">Debug a function</button></div></div>
-      <div class="compare-field"><span class="compare-label" id="approach-label">02 / CHOOSE AN APPROACH</span><div class="compare-options" role="group" aria-labelledby="approach-label"><button type="button" data-approach="direct" aria-pressed="false">Direct answer</button><button type="button" data-approach="guided" aria-pressed="true">With Kangae</button></div></div>
-    </div>
-    <div class="compare-stage"><div class="compare-stage-top"><span id="compare-caption">RESPONSIVE GRID / WITH KANGAE</span><span>ILLUSTRATIVE EXCHANGE</span></div><div class="compare-messages" id="compare-messages" aria-live="polite" aria-atomic="true">
-      <div class="compare-message"><span>YOU</span><p>My grid overflows on mobile. Can you fix it?</p></div>
-      <div class="compare-message compare-assistant"><span>ASSISTANT</span><p>What do you expect the columns to do when the container gets smaller? Check the minimum track size first.</p></div>
-      <div class="compare-message"><span>YOU</span><p>The minimum might be keeping the tracks too wide. I can inspect that in DevTools.</p></div>
-      <div class="compare-message compare-assistant"><span>ASSISTANT</span><p>Exactly. Try reducing the minimum and compare the layout at 320px. What changes?</p></div>
-    </div><div class="compare-stage-foot" id="compare-takeaway">You practice identifying the constraint before choosing the fix.</div></div>
-  </div>
-  <p class="compare-note">Kangae is guidance for your existing AI assistant, not a separate model. The best approach depends on your goal: learning, shipping, or reviewing.</p>
-</section>
-<script>
-  type Scenario = 'grid' | 'bug';
-  type Approach = 'direct' | 'guided';
-  type Exchange = { messages: [string, string][]; takeaway: string };
-  type Example = { title: string; direct: Exchange; guided: Exchange };
-  const examples: Record<Scenario, Example> = {
-    grid: {
-      title: 'RESPONSIVE GRID',
-      direct: {
-        messages: [
-          ['YOU', 'My grid overflows on mobile. Can you fix it?'],
-          ['ASSISTANT', 'Try grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); and check the container width.'],
-        ],
-        takeaway: 'You get a possible fix quickly, but may not understand what caused the overflow.'
-      },
-      guided: {
-        messages: [
-          ['YOU', 'My grid overflows on mobile. Can you fix it?'],
-          ['ASSISTANT', 'What do you expect the columns to do when the container gets smaller? Check the minimum track size first.'],
-          ['YOU', 'The minimum might be keeping the tracks too wide. I can inspect that in DevTools.'],
-          ['ASSISTANT', 'Exactly. Try reducing the minimum and compare the layout at 320px. What changes?'],
-        ],
-        takeaway: 'You practice identifying the constraint before choosing the fix.'
-      }
-    },
-    bug: {
-      title: 'DEBUG A FUNCTION',
-      direct: {
-        messages: [
-          ['YOU', 'My total is wrong when the cart has no items. Can you fix it?'],
-          ['ASSISTANT', 'Use items.reduce((sum, item) => sum + item.price, 0). The initial value of 0 handles an empty array.'],
-        ],
-        takeaway: 'The answer is ready to use, but the underlying reduce behavior may remain unclear.'
-      },
-      guided: {
-        messages: [
-          ['YOU', 'My total is wrong when the cart has no items. Can you fix it?'],
-          ['ASSISTANT', 'What value should an empty cart return? What does reduce do if you leave out its initial value?'],
-          ['YOU', 'It should return zero. I think reduce has no starting value on an empty array.'],
-          ['ASSISTANT', 'Test that hypothesis with an empty array, then try an explicit initial value. What do you notice?'],
-        ],
-        takeaway: 'You investigate the edge case and learn why an initial value matters.'
-      }
-    }
-  };
-  const comparison = document.querySelector('[data-comparison]');
-  if (comparison) {
-    let scenario: Scenario = 'grid';
-    let approach: Approach = 'guided';
-    const render = () => {
-      const example = examples[scenario];
-      const content = example[approach];
-      comparison.querySelectorAll<HTMLButtonElement>('[data-scenario]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.scenario === scenario)));
-      comparison.querySelectorAll<HTMLButtonElement>('[data-approach]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.approach === approach)));
-      const caption = comparison.querySelector('#compare-caption');
-      const messages = comparison.querySelector('#compare-messages');
-      const takeaway = comparison.querySelector('#compare-takeaway');
-      if (caption) caption.textContent = example.title + ' / ' + (approach === 'guided' ? 'WITH KANGAE' : 'DIRECT ANSWER');
-      if (messages) {
-        messages.replaceChildren();
-        content.messages.forEach(([speaker, line]) => {
-          const message = document.createElement('div');
-          message.className = 'compare-message' + (speaker === 'ASSISTANT' ? ' compare-assistant' : '');
-          const label = document.createElement('span');
-          label.textContent = speaker;
-          const paragraph = document.createElement('p');
-          paragraph.textContent = line;
-          message.append(label, paragraph);
-          messages.append(message);
-        });
-      }
-      if (takeaway) takeaway.textContent = content.takeaway;
-    };
-    comparison.querySelectorAll<HTMLButtonElement>('[data-scenario]').forEach((button) => button.addEventListener('click', () => { const value = button.dataset.scenario; if (value === 'grid' || value === 'bug') { scenario = value; render(); } }));
-    comparison.querySelectorAll<HTMLButtonElement>('[data-approach]').forEach((button) => button.addEventListener('click', () => { const value = button.dataset.approach; if (value === 'direct' || value === 'guided') { approach = value; render(); } }));
-  }
-</script>
-<section class="wrap section-pad learning-distinction" aria-labelledby="learning-distinction-title">
-  <div class="section-top"><span class="section-tag">04 / WHERE KANGAE FITS</span><span class="tiny">DIFFERENT TOOLS, SHARED GOALS</span></div>
-  <div class="distinction-heading"><h2 id="learning-distinction-title">Not another<br /><em>learning mode.</em></h2><p>Learning-oriented AI tools and Kangae share an important goal: keeping you involved. The difference is less about asking questions and more about where the practice lives, and what you bring with you.</p></div>
-  <div class="distinction-grid">
-    <article><span class="number">BUILT-IN EXPERIENCE</span><h3>AI learning modes &amp; plugins</h3><p>Features such as ChatGPT Study Mode or Claude Code's Learning Style plugin encourage guided thinking, explanations, and participation inside their respective products.</p><p class="distinction-foot">A useful choice when you want learning assistance in that tool.</p></article>
-    <article><span class="number">PORTABLE PRACTICE</span><h3>Kangae</h3><p>A set of readable Markdown instructions you keep alongside your work. It offers reusable practices for understanding code, debugging, reviewing, experimenting, and reflecting—without requiring a dedicated AI model or app.</p><p class="distinction-foot">A useful choice when you want to carry your working principles between projects and compatible assistants.</p></article>
-  </div>
-  <p class="distinction-note">They can complement each other. Kangae does not guarantee identical behavior across assistants, and learning plugins may support hands-on coding too. What matters is choosing how much of the thinking you want to own.</p>
-  <div class="distinction-links"><a href="https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt" target="_blank" rel="noopener noreferrer">About ChatGPT Study Mode ↗</a><a href="https://github.com/anthropics/claude-code/blob/main/plugins/learning-output-style/README.md" target="_blank" rel="noopener noreferrer">About Claude's Learning Style plugin ↗</a></div>
-</section>
-<section class="wrap section-pad"><div class="section-top"><span class="section-tag">05 / INSIDE KANGAE</span><span class="tiny">SMALL PARTS, OPTIONAL DEPTH</span></div><div class="principles"><article><span class="number">CORE</span><h3>Core protocol</h3><p>Always-active adaptive assistance, adaptive focus, and clear communication across Build, Study, and Review contexts.</p></article><article><span class="number">SKILLS</span><h3>Nine reusable workflows</h3><p>Understand code, understand documents, debug, review, break down tasks, communicate clearly, teach, reconstruct, and journal.</p></article><article><span class="number">OPTIONAL</span><h3>Domains &amp; ICM</h3><p>Add an optional domain pack (such as language learning) or structured ICM engineering artifacts when they add value.</p></article></div></section>
-<section class="wrap install-section"><div><span class="section-tag">06 / GET STARTED</span><h2>One folder.<br />Your existing tools.</h2><p>Copy the <code>.kangae/</code> folder into your project and point your AI assistant at its instructions. You can keep it local to your clone without editing shared team instructions.</p><a class="text-link" href="https://github.com/kalebberry/Kangae#how-to-use-kangae">Read the full setup guide ↗</a></div><div class="terminal"><div class="terminal-top">PROJECT STRUCTURE</div><pre><code>my-project/
+<Layout
+	title="The Workflow — Kangae"
+	description="How Kangae helps developers build, study, and review with AI while preserving understanding."
+>
+	<div class="k-workflow">
+		<!-- HERO -->
+		<section class="kw-hero">
+			<div class="vl-container" container-type="wide">
+				<div class="kw-meta-bar">
+					<span>KANGAE / THE WORKFLOW</span>
+					<span class="kw-meta-bar__jp" lang="ja">まなびかた</span>
+				</div>
+
+				<div class="vl-composition">
+					<header class="kw-hero__header">
+						<h1 class="kw-hero__title">
+							Assistance<br />
+							without autopilot.
+						</h1>
+
+						<div class="vl-grid kw-hero__meta" vl-cols="12">
+							<p class="kw-hero__lead" vl-col-span="6">
+								Kangae is a portable set of Markdown instructions that changes how you collaborate with the AI tools you already use.
+							</p>
+							<nav
+								class="kw-hero__toc"
+								aria-label="Page sections"
+								vl-offset="custom"
+								style="--vl-offset: 8;"
+								vl-col-span="4"
+							>
+								<a href="#method">01 / Understand the method</a>
+								<a href="#difference">02 / Experience the difference</a>
+								<a href="#get-started">03 / Begin your practice</a>
+							</nav>
+						</div>
+					</header>
+
+					<figure class="kw-hero__figure">
+						<div class="kw-hero__plate" vl-ratio="16/9" role="img" aria-label="Editorial placeholder image for Kangae working notes"></div>
+						<figcaption class="kw-caption-bar">
+							<span>Fig. 02 — Learning through practice</span>
+							<span>Kangae / Journal</span>
+						</figcaption>
+					</figure>
+				</div>
+			</div>
+		</section>
+
+		<!-- 01 / THE METHOD -->
+		<section class="kw-section" id="method" aria-labelledby="method-title">
+			<div class="vl-container" container-type="wide">
+				<div class="kw-section-marker">01 / The Method</div>
+				<div class="vl-composition">
+					<div class="vl-grid kw-method__grid" vl-cols="12">
+						<div class="kw-method__intro" vl-col-span="5">
+							<h2 class="kw-section-title" id="method-title">
+								A conversation.<br />
+								Not a checklist.
+							</h2>
+							<p class="kw-body">
+								The amount of guidance adapts to your intent and understanding. You can still ask for direct implementation when speed matters.
+							</p>
+						</div>
+
+						<ol
+							class="kw-steps"
+							vl-offset="custom"
+							style="--vl-offset: 6;"
+							vl-col-span="6"
+						>
+							<li class="kw-step">
+								<span class="kw-step__num">01</span>
+								<div class="kw-step__content">
+									<h3>Notice.</h3>
+									<p class="kw-step__lead">Start with what you know.</p>
+									<p>State the problem, make a prediction, or ask a question. Build on your reasoning rather than immediately replacing it.</p>
+								</div>
+							</li>
+							<li class="kw-step">
+								<span class="kw-step__num">02</span>
+								<div class="kw-step__content">
+									<h3>Explore.</h3>
+									<p class="kw-step__lead">Work through uncertainty.</p>
+									<p>Get hints, examine evidence, debug together, or request direct implementation when it makes sense.</p>
+								</div>
+							</li>
+							<li class="kw-step">
+								<span class="kw-step__num">03</span>
+								<div class="kw-step__content">
+									<h3>Own.</h3>
+									<p class="kw-step__lead">Leave with understanding.</p>
+									<p>Verify the result, explain the important decision, and capture a reflection when useful. No mandatory quizzes or rigid gates.</p>
+								</div>
+							</li>
+						</ol>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- 02 / TRY THE DIFFERENCE -->
+		<section class="kw-dark-band" id="difference" aria-labelledby="compare-title">
+			<div class="vl-container" container-type="wide">
+				<div class="kw-section-marker kw-section-marker--dark">02 / Try the Difference</div>
+				<div class="vl-composition">
+					<header class="kw-dark-band__header">
+						<h2 class="kw-section-title kw-section-title--dark" id="compare-title">
+							Same problem.<br />
+							Different relationship.
+						</h2>
+						<p class="kw-body kw-body--dark">
+							Choose a situation and compare a direct response with a Kangae-guided exchange. The best approach depends on whether you're learning, shipping, or reviewing.
+						</p>
+					</header>
+
+					<div class="kw-compare" data-workflow-comparison>
+						<div class="kw-compare__controls">
+							<span class="kw-compare__label" id="wf-scenario-label">Choose a scenario</span>
+							<div class="kw-compare__buttons" role="group" aria-labelledby="wf-scenario-label">
+								<button type="button" data-scenario="grid" aria-pressed="true">Responsive grid</button>
+								<button type="button" data-scenario="bug" aria-pressed="false">Debug a function</button>
+							</div>
+						</div>
+
+						<div class="vl-grid kw-compare__panels" vl-cols="12">
+							<article class="kw-compare__card kw-compare__card--light" vl-col-span="6" aria-labelledby="direct-heading">
+								<h3 id="direct-heading">Direct answer</h3>
+								<div class="kw-compare__messages" id="wf-direct-messages" aria-live="polite">
+									<div class="kw-msg">
+										<span class="kw-msg__role">You</span>
+										<p>My grid overflows on mobile. Can you fix it?</p>
+									</div>
+									<div class="kw-msg">
+										<span class="kw-msg__role">Assistant</span>
+										<p>Try grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); and check the container width.</p>
+									</div>
+								</div>
+								<p class="kw-compare__takeaway" id="wf-direct-takeaway">
+									You get a possible fix quickly, but may not understand what caused the overflow.
+								</p>
+							</article>
+
+							<article class="kw-compare__card kw-compare__card--dark" vl-col-span="6" aria-labelledby="guided-heading">
+								<h3 id="guided-heading">With Kangae</h3>
+								<div class="kw-compare__messages" id="wf-guided-messages" aria-live="polite">
+									<div class="kw-msg">
+										<span class="kw-msg__role">You</span>
+										<p>My grid overflows on mobile. Can you fix it?</p>
+									</div>
+									<div class="kw-msg">
+										<span class="kw-msg__role">Assistant</span>
+										<p>What do you expect the columns to do when the container gets smaller? Check the minimum track size first.</p>
+									</div>
+									<div class="kw-msg">
+										<span class="kw-msg__role">You</span>
+										<p>The minimum might be keeping the tracks too wide. I can inspect that in DevTools.</p>
+									</div>
+									<div class="kw-msg">
+										<span class="kw-msg__role">Assistant</span>
+										<p>Exactly. Try reducing the minimum and compare the layout at 320px. What changes?</p>
+									</div>
+								</div>
+								<p class="kw-compare__takeaway" id="wf-guided-takeaway">
+									You practice identifying the constraint before choosing the fix.
+								</p>
+							</article>
+						</div>
+
+						<p class="kw-compare__footnote">
+							Illustrative exchanges — not a live AI chat. Kangae can still give you the direct answer when you ask.
+						</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- 03 / WHERE KANGAE FITS -->
+		<section class="kw-section" aria-labelledby="fits-title">
+			<div class="vl-container" container-type="wide">
+				<div class="kw-section-marker">03 / Where Kangae Fits</div>
+				<div class="vl-composition">
+					<header class="kw-fits__header">
+						<h2 class="kw-section-title" id="fits-title">A portable practice.</h2>
+						<p class="kw-body">
+							Not another AI model or dedicated learning app. Learning-oriented tools and Kangae share a goal: keeping you involved. The difference is where the practice lives and what you bring with you.
+						</p>
+					</header>
+
+					<div class="vl-grid kw-fits__grid" vl-cols="12">
+						<figure class="kw-fits__figure" vl-col-span="5">
+							<div class="kw-fits__plate" vl-ratio="4/3" role="img" aria-label="Supporting placeholder image for portable practice"></div>
+							<figcaption class="kw-caption-bar">
+								<span>Fig. 03 — A practice you carry</span>
+							</figcaption>
+						</figure>
+
+						<div
+							class="kw-fits__copy"
+							vl-offset="custom"
+							style="--vl-offset: 6;"
+							vl-col-span="6"
+						>
+							<article class="kw-fits__item">
+								<h3>Built-in learning experiences</h3>
+								<p>ChatGPT Study Mode and Claude's Learning Style plugin encourage guided thinking within their respective products.</p>
+							</article>
+							<article class="kw-fits__item">
+								<h3>Kangae</h3>
+								<p>Readable Markdown instructions you keep alongside your work, with reusable practices for understanding code, debugging, reviewing, experimenting, and reflecting.</p>
+							</article>
+						</div>
+					</div>
+
+					<p class="kw-fits__note">
+						They can complement each other. Kangae does not guarantee identical behavior across assistants. Choose the approach that fits how much of the thinking you want to own.
+					</p>
+
+					<div class="kw-fits__links">
+						<a
+							class="kw-text-link"
+							href="https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							About ChatGPT Study Mode ↗
+						</a>
+						<a
+							class="kw-text-link"
+							href="https://github.com/anthropics/claude-code/blob/main/plugins/learning-output-style/README.md"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							About Claude's Learning Style plugin ↗
+						</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- 04 / INSIDE KANGAE -->
+		<section class="kw-section" aria-labelledby="inside-title">
+			<div class="vl-container" container-type="wide">
+				<div class="kw-section-marker">04 / Inside Kangae</div>
+				<div class="vl-composition">
+					<h2 class="kw-section-title kw-inside__title" id="inside-title">
+						Small parts. Optional depth.
+					</h2>
+
+					<div class="vl-grid kw-inside__grid" vl-cols="12">
+						<article class="kw-inside__item" vl-col-span="5">
+							<span class="kw-inside__label">Core</span>
+							<h3>Core protocol</h3>
+							<p>Always-active adaptive assistance, adaptive focus, and clear communication across Build, Study, and Review contexts.</p>
+						</article>
+
+						<div
+							class="kw-inside__stack"
+							vl-offset="custom"
+							style="--vl-offset: 6;"
+							vl-col-span="6"
+						>
+							<article class="kw-inside__item">
+								<span class="kw-inside__label">Skills</span>
+								<h3>Nine reusable workflows</h3>
+								<p>Understand code and documents, debug, review, break down tasks, communicate clearly, teach, reconstruct, and journal.</p>
+							</article>
+							<article class="kw-inside__item">
+								<span class="kw-inside__label">Optional</span>
+								<h3>Domains &amp; ICM</h3>
+								<p>Add an optional domain pack or structured ICM engineering artifacts when they add value.</p>
+							</article>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- 05 / GET STARTED -->
+		<section class="kw-section" id="get-started" aria-labelledby="started-title">
+			<div class="vl-container" container-type="wide">
+				<div class="kw-section-marker">05 / Get Started</div>
+				<div class="vl-composition">
+					<header class="kw-started__header">
+						<h2 class="kw-section-title" id="started-title">
+							One folder.<br />
+							Your existing tools.
+						</h2>
+						<p class="kw-body">
+							Copy the <code>.kangae/</code> folder into your project and point your AI assistant at its instructions. You can keep it local to your clone without editing shared team instructions.
+						</p>
+					</header>
+
+					<div class="kw-install-panel">
+						<div class="vl-grid kw-install-panel__grid" vl-cols="12">
+							<div class="kw-install-panel__col" vl-col-span="5">
+								<span class="kw-install-panel__label">Project structure</span>
+								<pre class="kw-install-panel__code"><code>my-project/
 ├── .kangae/
 │   ├── KANGAE.md
 │   ├── skills/
 │   ├── domains/
 │   └── icm/
-└── src/</code></pre><div class="terminal-top">TELL YOUR AI ASSISTANT</div><pre><code>Read .kangae/KANGAE.md and
-follow Kangae while we work.</code></pre></div></section>
-<section class="wrap closing"><span class="section-tag">07 / CONTINUE</span><h2>Stay curious.<br /><em>Stay involved.</em></h2><a class="button-dark" href="https://github.com/kalebberry/Kangae">Explore the source ↗</a></section>
+└── src/</code></pre>
+							</div>
+							<div
+								class="kw-install-panel__col kw-install-panel__col--prompt"
+								vl-offset="custom"
+								style="--vl-offset: 6;"
+								vl-col-span="6"
+							>
+								<span class="kw-install-panel__label">Tell your AI assistant</span>
+								<p class="kw-install-panel__prompt">
+									<code>Read .kangae/KANGAE.md and follow Kangae while we work.</code>
+								</p>
+							</div>
+						</div>
+					</div>
+
+					<a class="kw-text-link kw-started__link" href="/docs/first-session/">
+						Read the full setup guide ↗
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- 06 / BEGIN YOUR PRACTICE -->
+		<section class="kw-closing" aria-labelledby="closing-title">
+			<div class="vl-container" container-type="wide">
+				<span class="kw-closing__label">06 / Begin Your Practice</span>
+				<h2 class="kw-closing__title" id="closing-title">Stay curious. Keep thinking.</h2>
+				<div class="kw-closing__actions">
+					<a class="kw-btn-light" href="/docs/first-session/">Start your first session ↗</a>
+				</div>
+			</div>
+		</section>
+	</div>
+
+	<script>
+		type Scenario = 'grid' | 'bug';
+		type Message = [role: string, text: string];
+		type Side = { messages: Message[]; takeaway: string };
+		type ScenarioData = { direct: Side; guided: Side };
+
+		const scenarios: Record<Scenario, ScenarioData> = {
+			grid: {
+				direct: {
+					messages: [
+						['You', 'My grid overflows on mobile. Can you fix it?'],
+						['Assistant', 'Try grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); and check the container width.'],
+					],
+					takeaway: 'You get a possible fix quickly, but may not understand what caused the overflow.',
+				},
+				guided: {
+					messages: [
+						['You', 'My grid overflows on mobile. Can you fix it?'],
+						['Assistant', 'What do you expect the columns to do when the container gets smaller? Check the minimum track size first.'],
+						['You', 'The minimum might be keeping the tracks too wide. I can inspect that in DevTools.'],
+						['Assistant', 'Exactly. Try reducing the minimum and compare the layout at 320px. What changes?'],
+					],
+					takeaway: 'You practice identifying the constraint before choosing the fix.',
+				},
+			},
+			bug: {
+				direct: {
+					messages: [
+						['You', 'My total is wrong when the cart has no items. Can you fix it?'],
+						['Assistant', 'Use items.reduce((sum, item) => sum + item.price, 0). The initial value of 0 handles an empty array.'],
+					],
+					takeaway: 'The answer is ready to use, but the underlying reduce behavior may remain unclear.',
+				},
+				guided: {
+					messages: [
+						['You', 'My total is wrong when the cart has no items. Can you fix it?'],
+						['Assistant', 'What value should an empty cart return? What does reduce do if you leave out its initial value?'],
+						['You', 'It should return zero. I think reduce has no starting value on an empty array.'],
+						['Assistant', 'Test that hypothesis with an empty array, then try an explicit initial value. What do you notice?'],
+					],
+					takeaway: 'You investigate the edge case and learn why an initial value matters.',
+				},
+			},
+		};
+
+		const root = document.querySelector('[data-workflow-comparison]');
+		if (root) {
+			const renderMessages = (container: Element | null, messages: Message[]) => {
+				if (!container) return;
+				container.replaceChildren();
+				for (const [role, text] of messages) {
+					const row = document.createElement('div');
+					row.className = 'kw-msg';
+					const label = document.createElement('span');
+					label.className = 'kw-msg__role';
+					label.textContent = role;
+					const p = document.createElement('p');
+					p.textContent = text;
+					row.append(label, p);
+					container.append(row);
+				}
+			};
+
+			const directMessages = root.querySelector('#wf-direct-messages');
+			const directTakeaway = root.querySelector('#wf-direct-takeaway');
+			const guidedMessages = root.querySelector('#wf-guided-messages');
+			const guidedTakeaway = root.querySelector('#wf-guided-takeaway');
+			const buttons = root.querySelectorAll<HTMLButtonElement>('[data-scenario]');
+
+			buttons.forEach((button) => {
+				button.addEventListener('click', () => {
+					const key = button.dataset.scenario;
+					if (key !== 'grid' && key !== 'bug') return;
+					const data = scenarios[key];
+					buttons.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.scenario === key)));
+					renderMessages(directMessages, data.direct.messages);
+					if (directTakeaway) directTakeaway.textContent = data.direct.takeaway;
+					renderMessages(guidedMessages, data.guided.messages);
+					if (guidedTakeaway) guidedTakeaway.textContent = data.guided.takeaway;
+				});
+			});
+		}
+	</script>
 </Layout>
